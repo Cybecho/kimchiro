@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>31년간 중국산 김치 언론보도 정량 분석 (1996–2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+ * Utilitarian / Deep Research · Answer-first compact hero + open KPI strip ·
+ * Section order: 31-yr spike chart -> 7-period share table -> 4-issue bar & trend charts ->
+ * Import tonnage paradox -> Sources ·
+ * Fonts: Noto Sans KR + IBM Plex Sans + IBM Plex Mono ·
+ * Palette: Crisp Gallery White (#FFFFFF), Ink (#111418), Deep Crimson (#991B1B / #B91C1C), Slate Teal (#115E59 / #0F766E) ·
+ * Image radius: none (data-viz only) · Emphasis moment: 4-metric open hairline KPI strip ·
+ * Signature element: 31-year annual media spike SVG chart ·
+ * Chart types: Annual vertical bar/spike chart, horizontal ranked bar chart, 5-period multi-line chart, import volume bar+line chart
+ */
+
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F8;
+  --ink: #111418;
+  --ink2: #2B3440;
+  --mute: #475569;
+  --hair: #D5DCE4;
+  --accent: #B91C1C;
+  --accent-text: #991B1B;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+  --bar-muted: #64748B;
+  --bar-light: #94A3B8;
+  --amber: #B45309;
+  --indigo: #4338CA;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 56px clamp(24px, 9vw, 112px) 92px;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Header & Answer-First Hero */
+header.hero {
+  padding-bottom: 40px;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  font-family: 'Noto Sans KR', 'IBM Plex Sans', sans-serif;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: pretty;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.deck {
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin-bottom: 36px;
+}
+
+.deck strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Open KPI Strip (0 cards, hairline rules only) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-num {
+  font-family: 'IBM Plex Sans', 'Noto Sans KR', sans-serif;
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.kpi-num.focal {
+  color: var(--accent-text);
+}
+
+.kpi-num.teal {
+  color: var(--accent-2-text);
+}
+
+.kpi-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.kpi-sub {
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+/* Sections */
+section.sec {
+  margin-top: 64px;
+}
+
+h2 {
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: pretty;
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink2);
+  margin-bottom: 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-2-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-text);
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 28px 0 32px;
+  width: 100%;
+}
+
+.fig-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 6px;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+.fig-sub {
+  font-size: 14px;
+  color: var(--mute);
+  margin-bottom: 16px;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg.chart text {
+  font-family: 'Noto Sans KR', 'IBM Plex Sans', sans-serif;
+}
+
+svg.chart .mono {
+  font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace;
+}
+
+/* Pure-CSS Zero-JS Hover Delight on Data Marks */
+svg.chart .mark {
+  transition: opacity 0.15s ease;
+  cursor: default;
+}
+
+svg.chart:hover .mark {
+  opacity: 0.42;
+}
+
+svg.chart .mark:hover {
+  opacity: 1;
+}
+
+figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* Asymmetric Split (Heading/Note left, Prose right — never images/charts) */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Open Multi-Column Strips (0 cards) */
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.phase-col {
+  padding-top: 4px;
+}
+
+.phase-yr {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.phase-stat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.phase-col p {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink2);
+}
+
+/* Open Tables (max 3, no zebra stripes, nowrap numbers) */
+.table-wrap {
+  margin: 24px 0 28px;
+  overflow: visible;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+thead th.num,
+tbody td.num,
+tfoot td.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+tbody td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr.highlight td {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+tbody tr.highlight td.focal {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+tfoot td {
+  padding: 12px 12px 12px 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Single Full-Bleed Band (max 1) */
+.full-band {
+  margin: 64px calc(-1 * clamp(24px, 9vw, 112px)) 0;
+  padding: 52px clamp(24px, 9vw, 112px);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* 3-Column Findings Strip inside Band */
+.paradox-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.paradox-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent-2-text);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.paradox-num.red {
+  color: var(--accent-text);
+}
+
+.paradox-strip p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+/* Pull Quote */
+blockquote.pull {
+  margin: 44px 0 12px;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--accent);
+  max-width: 60ch;
+}
+
+blockquote.pull p {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+blockquote.pull footer {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* Sources List */
+ol.sources {
+  list-style: none;
+  counter-reset: src;
+  margin-top: 18px;
+  max-width: 78ch;
+}
+
+ol.sources li {
+  counter-increment: src;
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+ol.sources li::before {
+  content: counter(src) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .kpi-strip,
+  .phase-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-grid,
+  .paradox-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-strip,
+  .phase-strip {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>31년간 중국산 김치 보도 6,482건, 43.7%가 단 두 해의 파동에 쏠렸다</h1>
+    <p class="deck">
+      한국언론진흥재단 빅카인즈(BIGKinds) 전체 언론사 데이터베이스를 <strong>1996년 1월 1일부터 2026년 12월 5일까지</strong> 전수 집계한 결과, 국내 언론의 중국산 김치 보도는 평소 연평균 163건 수준의 상시 의제로 유지되다 위생 파동 시 폭발하는 '스파이크형' 구조를 보였다. 기사 10건 중 7건(69.4%)이 수입·가격 문제를 다루는 가운데, 반복된 안전성 경고에도 2025년 중국산 김치 수입량은 33만 6,221톤으로 사상 최대를 경신했다.
+    </p>
+
+    <div class="kpi-strip">
+      <div class="kpi-item">
+        <div class="kpi-num">6,482건</div>
+        <div class="kpi-label">31년 누적 기사 수</div>
+        <div class="kpi-sub">전체 김치 기사(409,281건)의 1.58% · 연평균 209.1건</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num focal">43.7%</div>
+        <div class="kpi-label">2005·2021년 집중도</div>
+        <div class="kpi-sub">기생충알(2,131건)·알몸김치(704건) 두 해 합산 2,835건</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num teal">69.4%</div>
+        <div class="kpi-label">수입·가격 쟁점 비중</div>
+        <div class="kpi-sub">위생·안전(44.7%)과 원산지 둔갑(28.6%)을 상회</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num">33.6만 톤</div>
+        <div class="kpi-label">2025년 중국산 수입량</div>
+        <div class="kpi-sub">수입 김치의 99%+ 차지 · 2021년 대비 39.7% 반등</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: 31-Year Annual Trend -->
+  <section class="sec">
+    <h2>2005년 기생충알과 2021년 알몸 김치가 만든 두 개의 거대한 봉우리</h2>
+    <div class="measure">
+      <p>
+        1996년부터 2001년까지 6년간 국내 언론에서 중국산 김치가 언급된 기사는 모두 합쳐 21건(전체의 0.3%)에 불과했다. 1995년 WTO 체제 출범 이후에도 1999년 중국산 김치 수입량이 90톤 수준에 그쳐 언론의 주목을 받지 못했기 때문이다. 흐름이 바뀐 것은 절임배추 중심이던 수입 형태가 완제품 김치로 전환된 2003년(2만 8,701톤)과 2004년(7만 2,605톤)부터다(<a href="https://www.kyeongin.com/article/111322" target="_blank" rel="noopener noreferrer">경인일보</a>).
+      </p>
+      <p>
+        2005년 10월 납·기생충알 검출 파동이 터지자 한 해에만 <strong>2,131건</strong>의 기사가 쏟아지며 31년 전체 보도량의 <strong>32.9%</strong>를 단독 점유했다. 이후 2021년 3월 '알몸 절임 배추' 영상이 확산되며 <strong>704건(10.9%)</strong>의 두 번째 정점을 기록했다. 두 파동 연도를 제외한 2006~2026년 20개 연도의 평시 보도량은 연평균 <strong>162.6건</strong>으로, 특히 최근 5년(2022~2026년)은 연평균 <strong>198.4건</strong>을 기록하며 2010년대 후반보다 한 단계 높은 상시 의제 수준을 유지하고 있다.
+      </p>
+    </div>
+
+    <figure>
+      <div class="fig-title">중국산 김치 보도는 2005년(2,131건)과 2021년(704건)에 폭증한 뒤 연 163건 안팎의 상시 수준으로 회귀한다</div>
+      <div class="fig-sub">1996~2026년(12월 5일 기준) 한국언론진흥재단 빅카인즈 전체 언론사 "중국산 김치" 연도별 기사 건수</div>
+      <svg class="chart" viewBox="0 0 720 420" role="img" aria-label="1996년부터 2026년까지 중국산 김치 연도별 기사 건수 추이 막대그래프">
+        <!-- Gridlines (y=350 is 0, y=50 is 2200 -> scale 300/2200 = 0.13636 px per article) -->
+        <line x1="58" y1="350" x2="704" y2="350" stroke="#111418" stroke-width="1.2"/>
+        <line x1="58" y1="281.8" x2="704" y2="281.8" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="58" y1="213.6" x2="704" y2="213.6" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="58" y1="145.5" x2="704" y2="145.5" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="58" y1="77.3" x2="704" y2="77.3" stroke="#D5DCE4" stroke-width="1"/>
+
+        <!-- Y-axis labels -->
+        <text x="50" y="354" text-anchor="end" font-size="13" fill="#475569" class="mono">0</text>
+        <text x="50" y="286" text-anchor="end" font-size="13" fill="#475569" class="mono">500</text>
+        <text x="50" y="218" text-anchor="end" font-size="13" fill="#475569" class="mono">1,000</text>
+        <text x="50" y="150" text-anchor="end" font-size="13" fill="#475569" class="mono">1,500</text>
+        <text x="50" y="81" text-anchor="end" font-size="13" fill="#475569" class="mono">2,000</text>
+        <text x="58" y="34" text-anchor="start" font-size="13" fill="#475569">기사 수(건)</text>
+
+        <!-- Baseline dashed line: 162.6 -> y = 350 - 22.17 = 327.8 -->
+        <line x1="258" y1="327.8" x2="704" y2="327.8" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <text x="702" y="319" text-anchor="end" font-size="13" font-weight="600" fill="#115E59">평시 평균 162.6건</text>
+
+        <!-- 31 Bars: x starts at 64, step = 20.6, width = 14 -->
+        <!-- 1996: 1 -->
+        <g class="mark"><title>1996년: 1건</title><rect x="64" y="349" width="14" height="1" fill="#94A3B8"/></g>
+        <!-- 1997: 0 -->
+        <g class="mark"><title>1997년: 0건</title><rect x="84.6" y="350" width="14" height="0" fill="#94A3B8"/></g>
+        <!-- 1998: 0 -->
+        <g class="mark"><title>1998년: 0건</title><rect x="105.2" y="350" width="14" height="0" fill="#94A3B8"/></g>
+        <!-- 1999: 14 -->
+        <g class="mark"><title>1999년: 14건</title><rect x="125.8" y="348.1" width="14" height="1.9" fill="#94A3B8"/></g>
+        <!-- 2000: 1 -->
+        <g class="mark"><title>2000년: 1건</title><rect x="146.4" y="349" width="14" height="1" fill="#94A3B8"/></g>
+        <!-- 2001: 5 -->
+        <g class="mark"><title>2001년: 5건</title><rect x="167" y="349" width="14" height="1" fill="#94A3B8"/></g>
+        <!-- 2002: 34 -->
+        <g class="mark"><title>2002년: 34건</title><rect x="187.6" y="345.4" width="14" height="4.6" fill="#64748B"/></g>
+        <!-- 2003: 91 -->
+        <g class="mark"><title>2003년: 91건</title><rect x="208.2" y="337.6" width="14" height="12.4" fill="#64748B"/></g>
+        <!-- 2004: 250 -->
+        <g class="mark"><title>2004년: 250건</title><rect x="228.8" y="315.9" width="14" height="34.1" fill="#64748B"/></g>
+        <!-- 2005: 2131 (PEAK 1) -> h=290.6, y=59.4 -->
+        <g class="mark"><title>2005년: 2,131건 (기생충알·납 파동)</title><rect x="249.4" y="59.4" width="14" height="290.6" fill="#B91C1C"/></g>
+        <!-- 2006: 207 -->
+        <g class="mark"><title>2006년: 207건</title><rect x="270" y="321.8" width="14" height="28.2" fill="#64748B"/></g>
+        <!-- 2007: 137 -->
+        <g class="mark"><title>2007년: 137건</title><rect x="290.6" y="331.3" width="14" height="18.7" fill="#64748B"/></g>
+        <!-- 2008: 179 -->
+        <g class="mark"><title>2008년: 179건</title><rect x="311.2" y="325.6" width="14" height="24.4" fill="#64748B"/></g>
+        <!-- 2009: 114 -->
+        <g class="mark"><title>2009년: 114건</title><rect x="331.8" y="334.5" width="14" height="15.5" fill="#64748B"/></g>
+        <!-- 2010: 226 -->
+        <g class="mark"><title>2010년: 226건 (배추 파동)</title><rect x="352.4" y="319.2" width="14" height="30.8" fill="#0F766E"/></g>
+        <!-- 2011: 192 -->
+        <g class="mark"><title>2011년: 192건</title><rect x="373" y="323.8" width="14" height="26.2" fill="#64748B"/></g>
+        <!-- 2012: 128 -->
+        <g class="mark"><title>2012년: 128건</title><rect x="393.6" y="332.5" width="14" height="17.5" fill="#64748B"/></g>
+        <!-- 2013: 160 -->
+        <g class="mark"><title>2013년: 160건</title><rect x="414.2" y="328.2" width="14" height="21.8" fill="#64748B"/></g>
+        <!-- 2014: 190 -->
+        <g class="mark"><title>2014년: 190건</title><rect x="434.8" y="324.1" width="14" height="25.9" fill="#64748B"/></g>
+        <!-- 2015: 193 -->
+        <g class="mark"><title>2015년: 193건</title><rect x="455.4" y="323.7" width="14" height="26.3" fill="#64748B"/></g>
+        <!-- 2016: 100 -->
+        <g class="mark"><title>2016년: 100건</title><rect x="476" y="336.4" width="14" height="13.6" fill="#64748B"/></g>
+        <!-- 2017: 124 -->
+        <g class="mark"><title>2017년: 124건</title><rect x="496.6" y="333.1" width="14" height="16.9" fill="#64748B"/></g>
+        <!-- 2018: 88 -->
+        <g class="mark"><title>2018년: 88건</title><rect x="517.2" y="338" width="14" height="12" fill="#64748B"/></g>
+        <!-- 2019: 77 -->
+        <g class="mark"><title>2019년: 77건</title><rect x="537.8" y="339.5" width="14" height="10.5" fill="#64748B"/></g>
+        <!-- 2020: 144 -->
+        <g class="mark"><title>2020년: 144건 (파오차이·김치공정)</title><rect x="558.4" y="330.4" width="14" height="19.6" fill="#64748B"/></g>
+        <!-- 2021: 704 (PEAK 2) -> h=96.0, y=254.0 -->
+        <g class="mark"><title>2021년: 704건 (알몸 김치 파동)</title><rect x="579" y="254" width="14" height="96" fill="#B91C1C"/></g>
+        <!-- 2022: 232 -->
+        <g class="mark"><title>2022년: 232건</title><rect x="599.6" y="318.4" width="14" height="31.6" fill="#64748B"/></g>
+        <!-- 2023: 275 -->
+        <g class="mark"><title>2023년: 275건</title><rect x="620.2" y="312.5" width="14" height="37.5" fill="#0F766E"/></g>
+        <!-- 2024: 170 -->
+        <g class="mark"><title>2024년: 170건</title><rect x="640.8" y="326.8" width="14" height="23.2" fill="#64748B"/></g>
+        <!-- 2025: 159 -->
+        <g class="mark"><title>2025년: 159건</title><rect x="661.4" y="328.3" width="14" height="21.7" fill="#64748B"/></g>
+        <!-- 2026: 156 -->
+        <g class="mark"><title>2026년(~12.05): 156건 (포름알데히드 배추 논란 등)</title><rect x="682" y="328.7" width="14" height="21.3" fill="#B91C1C" fill-opacity="0.72"/></g>
+
+        <!-- Direct Callout Annotations -->
+        <!-- 2005 Peak -->
+        <text x="272" y="74" font-size="15" font-weight="700" fill="#991B1B">2005년 · 2,131건 (32.9%)</text>
+        <text x="272" y="93" font-size="13" fill="#475569">기생충알·납 검출 파동</text>
+
+        <!-- 2010 Cabbage Crisis -->
+        <line x1="359.4" y1="316" x2="359.4" y2="274" stroke="#0F766E" stroke-width="1"/>
+        <text x="359.4" y="266" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">2010 배추 파동 (226건)</text>
+
+        <!-- 2021 Peak -->
+        <line x1="586" y1="250" x2="586" y2="205" stroke="#B91C1C" stroke-width="1"/>
+        <text x="586" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#991B1B">2021년 · 704건 (10.9%)</text>
+        <text x="586" y="199" text-anchor="middle" font-size="13" fill="#475569">알몸 배추·김치공정 논란</text>
+
+        <!-- 2023 Peak -->
+        <line x1="627.2" y1="309" x2="627.2" y2="286" stroke="#0F766E" stroke-width="1"/>
+        <text x="650" y="280" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">2023 수입 급증 (275건)</text>
+
+        <!-- X-axis Year Labels -->
+        <text x="71" y="372" text-anchor="middle" font-size="13" fill="#475569" class="mono">1996</text>
+        <text x="153.4" y="372" text-anchor="middle" font-size="13" fill="#475569" class="mono">2000</text>
+        <text x="256.4" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">2005</text>
+        <text x="359.4" y="372" text-anchor="middle" font-size="13" fill="#475569" class="mono">2010</text>
+        <text x="462.4" y="372" text-anchor="middle" font-size="13" fill="#475569" class="mono">2015</text>
+        <text x="586" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">2021</text>
+        <text x="689" y="372" text-anchor="middle" font-size="13" fill="#475569" class="mono">2026</text>
+      </svg>
+      <figcaption>
+        단위: 건. 자료: 한국언론진흥재단 <a href="https://www.bigkinds.or.kr/v2/news/index.do" target="_blank" rel="noopener noreferrer">빅카인즈(BIGKinds)</a> 전체 언론사 대상 "중국산 김치" 검색(1996.01.01~2026.12.05, 5년 단위 분할 합산). 평시 평균(162.6건)은 2006~2026년 중 2021년을 제외한 20개 연도 산술평균.
+      </figcaption>
+    </figure>
+
+    <div class="phase-strip">
+      <div class="phase-col">
+        <div class="phase-yr">1996–2001 · 태동기</div>
+        <div class="phase-stat">21건 (0.3%)</div>
+        <p>완제품 수입이 미미하던 시기로 연평균 3.5건에 불과했다. 1999년(14건) 일부 수입 동향 보도가 시작된 수준이다.</p>
+      </div>
+      <div class="phase-col">
+        <div class="phase-yr">2002–2006 · 1차 폭발기</div>
+        <div class="phase-stat">2,713건 (41.9%)</div>
+        <p>완제품 대량 수입과 2005년 납·기생충알 파동이 겹치며 보도량이 폭증했다. 2005년 위생 보도 비중만 64.5%(1,374건)에 달했다.</p>
+      </div>
+      <div class="phase-col">
+        <div class="phase-yr">2007–2019 · 상시화기</div>
+        <div class="phase-stat">1,908건 (29.4%)</div>
+        <p>2010년 배추 파동(226건), 2013년 병원성 대장균, 음식점 원산지 단속이 맞물려 연 100~220건의 고정 의제로 정착했다.</p>
+      </div>
+      <div class="phase-col">
+        <div class="phase-yr">2020–2026 · 2차 파동·최근기</div>
+        <div class="phase-stat">1,840건 (28.4%)</div>
+        <p>2021년 알몸 김치(704건) 이후에도 2022~2026년 연평균 198.4건으로 고착됐으며, 2026년 8월 포름알데히드 배추 논란이 재점화됐다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Share of All Kimchi News -->
+  <section class="sec">
+    <h2>전체 김치 기사가 5배 늘어나는 동안 중국산 비중은 7.12%에서 0.98%로 낮아졌다</h2>
+    <div class="split-grid">
+      <div>
+        <p>
+          절대 기사 수만 보면 최근 5년(2022~2026년)은 992건으로 2012~2016년(771건)보다 28.7% 많다. 그러나 분모인 전체 <strong>"김치"</strong> 보도량과 비교하면 언론 지형의 변화가 뚜렷하게 드러난다.
+        </p>
+      </div>
+      <div>
+        <p>
+          2002~2006년 전체 김치 기사 3만 8,102건 가운데 중국산 김치 기사는 <strong>7.12%(2,713건)</strong>를 차지했다. 김치 뉴스 14건 중 1건이 중국산 문제였던 셈이다. 반면 2022~2026년에는 K-푸드 수출, 기후변화와 배추 작황, 지자체 김장 행사 등으로 전체 김치 기사가 <strong>10만 878건</strong>까지 팽창하면서, 중국산 김치 비중은 <strong>0.98%</strong>로 내려왔다. 31년 전체 평균 비중은 <strong>1.58%</strong>다.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>조회 구간</th>
+            <th class="num">중국산 김치(건)</th>
+            <th class="num">31년 내 비중</th>
+            <th class="num">전체 김치(건)</th>
+            <th class="num">김치 대비 비중</th>
+            <th class="num">연평균(건)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1996년</td>
+            <td class="num">1</td>
+            <td class="num">0.0%</td>
+            <td class="num">1,851</td>
+            <td class="num">0.05%</td>
+            <td class="num">1.0</td>
+          </tr>
+          <tr>
+            <td>1997–2001년</td>
+            <td class="num">20</td>
+            <td class="num">0.3%</td>
+            <td class="num">17,443</td>
+            <td class="num">0.11%</td>
+            <td class="num">4.0</td>
+          </tr>
+          <tr class="highlight">
+            <td>2002–2006년 (1차 파동)</td>
+            <td class="num focal">2,713</td>
+            <td class="num focal">41.9%</td>
+            <td class="num">38,102</td>
+            <td class="num focal">7.12%</td>
+            <td class="num">542.6</td>
+          </tr>
+          <tr>
+            <td>2007–2011년</td>
+            <td class="num">848</td>
+            <td class="num">13.1%</td>
+            <td class="num">66,381</td>
+            <td class="num">1.28%</td>
+            <td class="num">169.6</td>
+          </tr>
+          <tr>
+            <td>2012–2016년</td>
+            <td class="num">771</td>
+            <td class="num">11.9%</td>
+            <td class="num">97,630</td>
+            <td class="num">0.79%</td>
+            <td class="num">154.2</td>
+          </tr>
+          <tr class="highlight">
+            <td>2017–2021년 (2차 파동)</td>
+            <td class="num focal">1,137</td>
+            <td class="num">17.5%</td>
+            <td class="num">86,996</td>
+            <td class="num">1.31%</td>
+            <td class="num">227.4</td>
+          </tr>
+          <tr>
+            <td>2022–2026년 (12.05 기준)</td>
+            <td class="num">992</td>
+            <td class="num">15.3%</td>
+            <td class="num">100,878</td>
+            <td class="num">0.98%</td>
+            <td class="num">198.4</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>31년 합계 (1996–2026)</td>
+            <td class="num">6,482</td>
+            <td class="num">100.0%</td>
+            <td class="num">409,281</td>
+            <td class="num">1.58%</td>
+            <td class="num">209.1</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 3: 4 Major Issues & Percentage Shifts -->
+  <section class="sec">
+    <h2>위생 공포가 뉴스를 키우지만, 기사의 69.4%를 관통하는 진짜 축은 수입과 가격이다</h2>
+    <div class="measure">
+      <p>
+        중국산 김치 보도의 99.68%가 집중된 2002~2026년(6,461건)을 대상으로 4대 핵심 쟁점의 교차 출현 비중을 분석했다. 한 기사가 여러 쟁점을 동시에 다루는 복수 집계 기준에서 가장 압도적인 축은 <strong>수입·가격·배추·무역적자(69.4%, 4,482건)</strong>였다. 위생 논란이 불거질 때조차 국내 배추값 급등, 외식업 원가 부담, 김치 무역적자라는 경제적 맥락이 거의 매번 함께 보도된다는 뜻이다.
+      </p>
+      <p>
+        반면 <strong>위생·안전·이물질(44.7%, 2,889건)</strong>은 파동 유무에 따라 급등락을 반복했고, <strong>원산지 둔갑·표시 위반(28.6%, 1,851건)</strong>은 음식점 원산지 표시제가 본격화된 2007~2011년 44.0%로 급등한 뒤 최근까지 30%대 비중을 꾸준히 유지하고 있다. 2026년 8월에도 홈쇼핑·데이터쇼핑의 원산지 기만 방송 심의 제재(<a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=336765" target="_blank" rel="noopener noreferrer">미디어오늘</a>)와 추석 전후 원산지 위반 단속(<a href="https://www.munhwa.com/article/11621254" target="_blank" rel="noopener noreferrer">문화일보</a>)이 잇따라 보도됐다.
+      </p>
+    </div>
+
+    <!-- Chart 2: Overall Issue Share Horizontal Bar Chart -->
+    <figure>
+      <div class="fig-title">중국산 김치 기사 10건 중 7건은 수입·가격 문제를, 4.5건은 위생·안전 문제를 다룬다</div>
+      <div class="fig-sub">2002~2026년(N=6,461건) "중국산 김치" 기사 내 4대 쟁점 키워드 교차 출현 비중 (복수 포함)</div>
+      <svg class="chart" viewBox="0 0 720 320" role="img" aria-label="4대 쟁점별 중국산 김치 기사 비중 가로 막대그래프">
+        <!-- Vertical guide lines: x=210 is 0%, x=610 is 80% -> 5px per 1% -->
+        <line x1="210" y1="36" x2="210" y2="270" stroke="#111418" stroke-width="1.2"/>
+        <line x1="310" y1="36" x2="310" y2="270" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="410" y1="36" x2="410" y2="270" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="510" y1="36" x2="510" y2="270" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="610" y1="36" x2="610" y2="270" stroke="#D5DCE4" stroke-width="1"/>
+
+        <!-- X-axis ticks -->
+        <text x="210" y="294" text-anchor="middle" font-size="13" fill="#475569" class="mono">0%</text>
+        <text x="310" y="294" text-anchor="middle" font-size="13" fill="#475569" class="mono">20%</text>
+        <text x="410" y="294" text-anchor="middle" font-size="13" fill="#475569" class="mono">40%</text>
+        <text x="510" y="294" text-anchor="middle" font-size="13" fill="#475569" class="mono">60%</text>
+        <text x="610" y="294" text-anchor="middle" font-size="13" fill="#475569" class="mono">80%</text>
+
+        <!-- Row 1: 수입·가격·배추·무역적자 69.4% (347px) -->
+        <g class="mark">
+          <title>수입·가격·배추·무역적자: 4,482건 (69.4%)</title>
+          <text x="198" y="76" text-anchor="end" font-size="15" font-weight="600" fill="#111418">수입·가격·무역적자</text>
+          <rect x="210" y="54" width="347" height="32" fill="#0F766E"/>
+          <text x="567" y="76" font-size="15" font-weight="700" fill="#115E59" class="mono">69.4% (4,482건)</text>
+        </g>
+
+        <!-- Row 2: 위생·안전·이물질 44.7% (223.5px) -->
+        <g class="mark">
+          <title>위생·안전·이물질: 2,889건 (44.7%)</title>
+          <text x="198" y="134" text-anchor="end" font-size="15" font-weight="600" fill="#111418">위생·안전·이물질</text>
+          <rect x="210" y="112" width="223.5" height="32" fill="#B91C1C"/>
+          <text x="443.5" y="134" font-size="15" font-weight="700" fill="#991B1B" class="mono">44.7% (2,889건)</text>
+        </g>
+
+        <!-- Row 3: 원산지 둔갑·표시위반 28.6% (143px) -->
+        <g class="mark">
+          <title>원산지 둔갑·표시위반: 1,851건 (28.6%)</title>
+          <text x="198" y="192" text-anchor="end" font-size="15" font-weight="600" fill="#111418">원산지 둔갑·위반</text>
+          <rect x="210" y="170" width="143" height="32" fill="#B45309"/>
+          <text x="363" y="192" font-size="15" font-weight="700" fill="#92400E" class="mono">28.6% (1,851건)</text>
+        </g>
+
+        <!-- Row 4: 파오차이·김치공정·종주국 11.8% (59px) -->
+        <g class="mark">
+          <title>파오차이·김치공정·종주국: 761건 (11.8%)</title>
+          <text x="198" y="250" text-anchor="end" font-size="15" font-weight="600" fill="#111418">파오차이·종주국</text>
+          <rect x="210" y="228" width="59" height="32" fill="#4338CA"/>
+          <text x="279" y="250" font-size="15" font-weight="700" fill="#3730A3" class="mono">11.8% (761건)</text>
+        </g>
+      </svg>
+      <figcaption>
+        기준: 2002.01.01~2026.12.05 빅카인즈 "중국산 김치" 기사 6,461건(31년 전체의 99.68%). 검색식: (1) 수입 OR 무역적자 OR 배추, (2) 위생 OR 기생충 OR 알몸 OR 중금속 OR 납 OR 대장균 OR 발암물질 OR 부적합, (3) 원산지 OR 둔갑, (4) 파오차이 OR 김치공정 OR 종주국. 한 기사에 복수 키워드가 포함될 수 있어 합계는 100%를 초과한다.
+      </figcaption>
+    </figure>
+
+    <!-- Chart 3: Multi-Series Trend Across 5 Periods -->
+    <figure>
+      <div class="fig-title">위생 보도는 파동기에만 50%를 넘기지만, 원산지 둔갑과 수입 보도는 매 시기 30~70%대를 유지한다</div>
+      <div class="fig-sub">5년 단위 구간별 4대 쟁점 보도 비중(%) 변화 추이 (2002–2026)</div>
+      <svg class="chart" viewBox="0 0 720 400" role="img" aria-label="2002년부터 2026년까지 5년 구간별 4대 쟁점 비중 변화 꺾은선 그래프">
+        <!-- Plot area: x=68 to 548 (5 points: 68, 188, 308, 428, 548), y=340 (0%) to 60 (80%) -> 3.5px per 1% -->
+        <line x1="68" y1="340" x2="548" y2="340" stroke="#111418" stroke-width="1.2"/>
+        <line x1="68" y1="270" x2="548" y2="270" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="68" y1="200" x2="548" y2="200" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="68" y1="130" x2="548" y2="130" stroke="#D5DCE4" stroke-width="1"/>
+        <line x1="68" y1="60" x2="548" y2="60" stroke="#D5DCE4" stroke-width="1"/>
+
+        <!-- Y-axis ticks -->
+        <text x="58" y="344" text-anchor="end" font-size="13" fill="#475569" class="mono">0%</text>
+        <text x="58" y="274" text-anchor="end" font-size="13" fill="#475569" class="mono">20%</text>
+        <text x="58" y="204" text-anchor="end" font-size="13" fill="#475569" class="mono">40%</text>
+        <text x="58" y="134" text-anchor="end" font-size="13" fill="#475569" class="mono">60%</text>
+        <text x="58" y="64" text-anchor="end" font-size="13" fill="#475569" class="mono">80%</text>
+
+        <!-- X-axis ticks -->
+        <text x="68" y="366" text-anchor="middle" font-size="13" fill="#475569" class="mono">2002–06</text>
+        <text x="188" y="366" text-anchor="middle" font-size="13" fill="#475569" class="mono">2007–11</text>
+        <text x="308" y="366" text-anchor="middle" font-size="13" fill="#475569" class="mono">2012–16</text>
+        <text x="428" y="366" text-anchor="middle" font-size="13" fill="#475569" class="mono">2017–21</text>
+        <text x="548" y="366" text-anchor="middle" font-size="13" fill="#475569" class="mono">2022–26</text>
+
+        <!-- Series 1: 수입·가격 (68.4, 75.9, 68.0, 65.4, 71.9) -> y: 100.6, 74.35, 102.0, 111.1, 88.35 -->
+        <g class="mark">
+          <title>수입·가격·무역적자: 68.4% → 75.9% → 68.0% → 65.4% → 71.9%</title>
+          <polyline fill="none" stroke="#0F766E" stroke-width="3" points="68,100.6 188,74.4 308,102.0 428,111.1 548,88.4"/>
+          <circle cx="68" cy="100.6" r="4.5" fill="#0F766E"/>
+          <circle cx="188" cy="74.4" r="4.5" fill="#0F766E"/>
+          <circle cx="308" cy="102.0" r="4.5" fill="#0F766E"/>
+          <circle cx="428" cy="111.1" r="4.5" fill="#0F766E"/>
+          <circle cx="548" cy="88.4" r="4.5" fill="#0F766E"/>
+          <text x="188" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59" class="mono">75.9%</text>
+          <text x="560" y="93" font-size="14" font-weight="700" fill="#115E59">수입·가격 (71.9%)</text>
+        </g>
+
+        <!-- Series 2: 위생·안전 (55.4, 20.0, 28.8, 53.1, 39.3) -> y: 146.1, 270.0, 239.2, 154.15, 202.45 -->
+        <g class="mark">
+          <title>위생·안전·이물질: 55.4% → 20.0% → 28.8% → 53.1% → 39.3%</title>
+          <polyline fill="none" stroke="#B91C1C" stroke-width="3" points="68,146.1 188,270.0 308,239.2 428,154.2 548,202.5"/>
+          <circle cx="68" cy="146.1" r="4.5" fill="#B91C1C"/>
+          <circle cx="188" cy="270.0" r="4.5" fill="#B91C1C"/>
+          <circle cx="308" cy="239.2" r="4.5" fill="#B91C1C"/>
+          <circle cx="428" cy="154.2" r="4.5" fill="#B91C1C"/>
+          <circle cx="548" cy="202.5" r="4.5" fill="#B91C1C"/>
+          <text x="68" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">55.4%</text>
+          <text x="428" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">53.1%</text>
+          <text x="560" y="207" font-size="14" font-weight="700" fill="#991B1B">위생·안전 (39.3%)</text>
+        </g>
+
+        <!-- Series 3: 원산지 둔갑 (18.2, 44.0, 39.8, 32.0, 31.7) -> y: 276.3, 186.0, 200.7, 228.0, 229.05 -->
+        <g class="mark">
+          <title>원산지 둔갑·위반: 18.2% → 44.0% → 39.8% → 32.0% → 31.7%</title>
+          <polyline fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="6,3" points="68,276.3 188,186.0 308,200.7 428,228.0 548,229.1"/>
+          <circle cx="68" cy="276.3" r="4" fill="#B45309"/>
+          <circle cx="188" cy="186.0" r="4" fill="#B45309"/>
+          <circle cx="308" cy="200.7" r="4" fill="#B45309"/>
+          <circle cx="428" cy="228.0" r="4" fill="#B45309"/>
+          <circle cx="548" cy="229.1" r="4" fill="#B45309"/>
+          <text x="188" y="174" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E" class="mono">44.0%</text>
+          <text x="560" y="234" font-size="14" font-weight="700" fill="#92400E">원산지 둔갑 (31.7%)</text>
+        </g>
+
+        <!-- Series 4: 파오차이·종주국 (9.3, 7.9, 14.7, 18.8, 11.5) -> y: 307.45, 312.35, 288.55, 274.2, 299.75 -->
+        <g class="mark">
+          <title>파오차이·김치공정·종주국: 9.3% → 7.9% → 14.7% → 18.8% → 11.5%</title>
+          <polyline fill="none" stroke="#4338CA" stroke-width="2.5" points="68,307.5 188,312.4 308,288.6 428,274.2 548,299.8"/>
+          <circle cx="68" cy="307.5" r="4" fill="#4338CA"/>
+          <circle cx="188" cy="312.4" r="4" fill="#4338CA"/>
+          <circle cx="308" cy="288.6" r="4" fill="#4338CA"/>
+          <circle cx="428" cy="274.2" r="4" fill="#4338CA"/>
+          <circle cx="548" cy="299.8" r="4" fill="#4338CA"/>
+          <text x="428" y="263" text-anchor="middle" font-size="13" font-weight="600" fill="#3730A3" class="mono">18.8%</text>
+          <text x="560" y="304" font-size="14" font-weight="700" fill="#3730A3">파오차이·종주국 (11.5%)</text>
+        </g>
+      </svg>
+      <figcaption>
+        단위: 각 구간 "중국산 김치" 전체 기사 대비 비중(%). 자료: 한국언론진흥재단 <a href="https://www.bigkinds.or.kr/v2/news/index.do" target="_blank" rel="noopener noreferrer">빅카인즈(BIGKinds)</a> 5년 단위 교차 검색 집계.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>5년 구간 (모수)</th>
+            <th class="num">수입·가격·배추</th>
+            <th class="num">위생·안전·이물질</th>
+            <th class="num">원산지 둔갑·위반</th>
+            <th class="num">파오차이·종주국</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2002–2006년 (2,713건)</td>
+            <td class="num">1,857건 (68.4%)</td>
+            <td class="num focal">1,503건 (55.4%)</td>
+            <td class="num">493건 (18.2%)</td>
+            <td class="num">253건 (9.3%)</td>
+          </tr>
+          <tr>
+            <td>2007–2011년 (848건)</td>
+            <td class="num">644건 (75.9%)</td>
+            <td class="num">170건 (20.0%)</td>
+            <td class="num">373건 (44.0%)</td>
+            <td class="num">67건 (7.9%)</td>
+          </tr>
+          <tr>
+            <td>2012–2016년 (771건)</td>
+            <td class="num">524건 (68.0%)</td>
+            <td class="num">222건 (28.8%)</td>
+            <td class="num">307건 (39.8%)</td>
+            <td class="num">113건 (14.7%)</td>
+          </tr>
+          <tr>
+            <td>2017–2021년 (1,137건)</td>
+            <td class="num">744건 (65.4%)</td>
+            <td class="num focal">604건 (53.1%)</td>
+            <td class="num">364건 (32.0%)</td>
+            <td class="num">214건 (18.8%)</td>
+          </tr>
+          <tr>
+            <td>2022–2026년 (992건)</td>
+            <td class="num">713건 (71.9%)</td>
+            <td class="num">390건 (39.3%)</td>
+            <td class="num">314건 (31.7%)</td>
+            <td class="num">114건 (11.5%)</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>25년 합계 (6,461건)</td>
+            <td class="num">4,482건 (69.4%)</td>
+            <td class="num">2,889건 (44.7%)</td>
+            <td class="num">1,851건 (28.6%)</td>
+            <td class="num">761건 (11.8%)</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 4 (Full-Bleed Band): The Coverage vs. Import Paradox -->
+  <section class="full-band">
+    <div class="band-inner">
+      <h2>파동 직후엔 수입이 14% 꺾였지만, 4년 만에 33.6만 톤으로 사상 최대를 경신했다</h2>
+      <div class="measure">
+        <p>
+          언론 보도량과 실제 시장 소비 사이에는 뚜렷한 비대칭이 존재한다. 2005년 기생충알 파동 당시 2,131건의 기사가 쏟아졌지만, 중국산 김치 수입량은 2004년 7만 2,605톤에서 2005년 11만 2,000톤, 2007년 22만 4,000톤으로 오히려 가파르게 불어났다(<a href="https://www.boannews.com/news/articleView.html?idxno=9394" target="_blank" rel="noopener noreferrer">보안뉴스</a>). 2021년 알몸 김치 파동 직후에는 전년(28만 1,186톤) 대비 <strong>14.4% 감소한 24만 605톤</strong>으로 일시 위축됐으나(<a href="https://biz.newdaily.co.kr/site/data/html/2025/10/13/2025101300094.html" target="_blank" rel="noopener noreferrer">뉴데일리</a>), 고물가와 국산 배추 가격 상승이 겹치며 2024년 31만 1,522톤, 2025년 <strong>33만 6,221톤</strong>으로 역대 최고치를 갈아치웠다(<a href="https://economist.co.kr/article/view/ecn202608260017" target="_blank" rel="noopener noreferrer">이코노미스트</a>).
+        </p>
+      </div>
+
+      <!-- Chart 4: Import Volume Trajectory (1999-2025) -->
+      <figure>
+        <div class="fig-title">중국산 김치 수입량은 2021년 일시 감소(-14.4%)를 딛고 2025년 33만 6,221톤까지 반등했다</div>
+        <div class="fig-sub">주요 연도별 중국산 김치 국내 수입량 추이 (단위: 만 톤, 관세청·농식품부 집계)</div>
+        <svg class="chart" viewBox="0 0 720 370" role="img" aria-label="1999년부터 2025년까지 중국산 김치 수입량 추이 막대그래프">
+          <!-- Y-axis: 0 to 36만 톤 -> y=310 (0) to y=58 (36) -> 7px per 1만 톤 -->
+          <line x1="62" y1="310" x2="698" y2="310" stroke="#111418" stroke-width="1.2"/>
+          <line x1="62" y1="240" x2="698" y2="240" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="62" y1="170" x2="698" y2="170" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="62" y1="100" x2="698" y2="100" stroke="#CBD5E1" stroke-width="1"/>
+
+          <text x="54" y="314" text-anchor="end" font-size="13" fill="#475569" class="mono">0</text>
+          <text x="54" y="244" text-anchor="end" font-size="13" fill="#475569" class="mono">10</text>
+          <text x="54" y="174" text-anchor="end" font-size="13" fill="#475569" class="mono">20</text>
+          <text x="54" y="104" text-anchor="end" font-size="13" fill="#475569" class="mono">30</text>
+          <text x="62" y="38" text-anchor="start" font-size="13" fill="#475569">수입량(만 톤)</text>
+
+          <!-- 11 milestone bars, x center starts at 90, step=58, width=32 -->
+          <!-- 1999: 0.01 -->
+          <g class="mark">
+            <title>1999년: 90톤</title>
+            <rect x="74" y="308" width="32" height="2" fill="#94A3B8"/>
+            <text x="90" y="300" text-anchor="middle" font-size="13" fill="#475569" class="mono">0.01</text>
+            <text x="90" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">1999</text>
+          </g>
+          <!-- 2003: 2.9 -->
+          <g class="mark">
+            <title>2003년: 28,701톤</title>
+            <rect x="132" y="289.9" width="32" height="20.1" fill="#64748B"/>
+            <text x="148" y="282" text-anchor="middle" font-size="13" fill="#475569" class="mono">2.9</text>
+            <text x="148" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2003</text>
+          </g>
+          <!-- 2004: 7.3 -->
+          <g class="mark">
+            <title>2004년: 72,605톤</title>
+            <rect x="190" y="259.2" width="32" height="50.8" fill="#64748B"/>
+            <text x="206" y="251" text-anchor="middle" font-size="13" fill="#475569" class="mono">7.3</text>
+            <text x="206" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2004</text>
+          </g>
+          <!-- 2005: 11.2 (Crisis 1) -->
+          <g class="mark">
+            <title>2005년: 112,000톤 (기생충알 파동)</title>
+            <rect x="248" y="231.6" width="32" height="78.4" fill="#B91C1C"/>
+            <text x="264" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">11.2</text>
+            <text x="264" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">2005</text>
+          </g>
+          <!-- 2007: 22.4 -->
+          <g class="mark">
+            <title>2007년: 224,000톤</title>
+            <rect x="306" y="153.2" width="32" height="156.8" fill="#64748B"/>
+            <text x="322" y="145" text-anchor="middle" font-size="13" fill="#475569" class="mono">22.4</text>
+            <text x="322" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2007</text>
+          </g>
+          <!-- 2020: 28.1 -->
+          <g class="mark">
+            <title>2020년: 281,186톤</title>
+            <rect x="364" y="113.2" width="32" height="196.8" fill="#64748B"/>
+            <text x="380" y="105" text-anchor="middle" font-size="13" fill="#475569" class="mono">28.1</text>
+            <text x="380" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2020</text>
+          </g>
+          <!-- 2021: 24.1 (Crisis 2 dip) -->
+          <g class="mark">
+            <title>2021년: 240,605톤 (알몸 김치 파동, -14.4%)</title>
+            <rect x="422" y="141.6" width="32" height="168.4" fill="#B91C1C"/>
+            <text x="438" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">24.1</text>
+            <text x="438" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B" class="mono">2021</text>
+          </g>
+          <!-- 2022: 26.3 -->
+          <g class="mark">
+            <title>2022년: 263,434톤</title>
+            <rect x="480" y="125.6" width="32" height="184.4" fill="#0F766E" fill-opacity="0.72"/>
+            <text x="496" y="117" text-anchor="middle" font-size="13" fill="#115E59" class="mono">26.3</text>
+            <text x="496" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2022</text>
+          </g>
+          <!-- 2023: 28.7 -->
+          <g class="mark">
+            <title>2023년: 286,544톤</title>
+            <rect x="538" y="109.4" width="32" height="200.6" fill="#0F766E" fill-opacity="0.82"/>
+            <text x="554" y="101" text-anchor="middle" font-size="13" fill="#115E59" class="mono">28.7</text>
+            <text x="554" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2023</text>
+          </g>
+          <!-- 2024: 31.2 -->
+          <g class="mark">
+            <title>2024년: 311,522톤</title>
+            <rect x="596" y="91.9" width="32" height="218.1" fill="#0F766E" fill-opacity="0.9"/>
+            <text x="612" y="84" text-anchor="middle" font-size="13" fill="#115E59" class="mono">31.2</text>
+            <text x="612" y="332" text-anchor="middle" font-size="13" fill="#475569" class="mono">2024</text>
+          </g>
+          <!-- 2025: 33.6 (Record) -->
+          <g class="mark">
+            <title>2025년: 336,221톤 (사상 최대)</title>
+            <rect x="654" y="74.6" width="32" height="235.4" fill="#0F766E"/>
+            <text x="670" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59" class="mono">33.6</text>
+            <text x="670" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#115E59" class="mono">2025</text>
+          </g>
+        </svg>
+        <figcaption>
+          단위: 만 톤. 자료: 관세청 수출입무역통계·농림축산식품부 국정감사 자료(<a href="https://www.kyeongin.com/article/111322" target="_blank" rel="noopener noreferrer">경인일보</a>, <a href="https://www.boannews.com/news/articleView.html?idxno=9394" target="_blank" rel="noopener noreferrer">보안뉴스</a>, <a href="https://biz.newdaily.co.kr/site/data/html/2025/10/13/2025101300094.html" target="_blank" rel="noopener noreferrer">뉴데일리</a>, <a href="https://economist.co.kr/article/view/ecn202608260017" target="_blank" rel="noopener noreferrer">이코노미스트</a>). 2026년 1~7월 누적 수입량도 19만 4,401톤으로 동기 기준 역대 최대치를 기록했다.
+        </figcaption>
+      </figure>
+
+      <div class="paradox-strip">
+        <div>
+          <div class="paradox-num">44.1% · 51.0%</div>
+          <h3>외식업계의 구조적 의존</h3>
+          <p>한국농촌경제연구원 실태조사에 따르면 국내 음식점의 44.1%가 반찬용으로, 51.0%가 조리용으로 수입 김치를 사용한다. 국산 대비 절반 이하의 단가 탓에 영세 식당이 단기간에 국산으로 전환하기 어렵다(<a href="https://economist.co.kr/article/view/ecn202608260017" target="_blank" rel="noopener noreferrer">이코노미스트</a>).</p>
+        </div>
+        <div>
+          <div class="paradox-num red">552건 · 5년 연속 1위</div>
+          <h3>수입식품 부적합 최다국</h3>
+          <p>식약처 '2026년 수입식품 등 검사연보' 기준 중국산 수입식품 부적합 판정은 2021년 470건, 2024년 616건, 2025년 552건으로 5년 연속 수입국 중 가장 많았다(<a href="https://www.mt.co.kr/living/2026/08/25/2026082514021495623" target="_blank" rel="noopener noreferrer">머니투데이</a>).</p>
+        </div>
+        <div>
+          <div class="paradox-num red">3,167곳 적발</div>
+          <h3>식지 않는 원산지 둔갑</h3>
+          <p>최근 5년간 수입 김치 원산지 표시 위반으로 적발된 업체는 3,167곳에 달한다(<a href="https://biz.newdaily.co.kr/site/data/html/2025/10/13/2025101300094.html" target="_blank" rel="noopener noreferrer">뉴데일리</a>). 국립농산물품질관리원 최근 6년 점검에서도 배추김치(531건)는 돼지고기(559건)에 이어 위반 품목 2위였다(<a href="https://www.hankyung.com/article/202609218216i" target="_blank" rel="noopener noreferrer">한국경제</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Journalism Pattern & Implication -->
+  <section class="sec">
+    <h2>속보 경쟁과 갈등 프레임의 반복, 상시 검증 보도는 여전히 부족하다</h2>
+    <div class="measure">
+      <p>
+        31년 치 보도 분포가 보여주는 가장 큰 언론학적 특징은 <strong>충격 이벤트 중심의 단발성 폭주</strong>다. 2005년 기생충알 파동 당시 한국언론진흥재단 《신문과방송》과 <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=41187" target="_blank" rel="noopener noreferrer">미디어오늘</a>은 언론이 인체 감염력이 없는 미성숙 충란 여부를 검증하지 않은 채 당국 보도자료를 속보 경쟁으로 확대 재생산하며 소비자 불안과 무역 마찰을 키웠다고 비판했다(<a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11625562" target="_blank" rel="noopener noreferrer">신문과방송 2005년 12월호</a>).
+      </p>
+      <p>
+        2021년 알몸 김치 파동과 2026년 8월 중국 허베이성 포름알데히드 배추 논란에서도 유사한 패턴이 되풀이됐다. 자극적인 현지 영상이 보도량을 단기간에 끌어올린 뒤, 식약처의 국내 통관 전량 불검출 판정(<a href="https://economist.co.kr/article/view/ecn202608260017" target="_blank" rel="noopener noreferrer">이코노미스트</a>)과 해외 제조업소 현지 실사·HACCP 인증 확대 같은 후속 검증 국면으로 넘어가면 보도 관심이 급격히 식는다. 결과적으로 언론이 31년간 6,482건의 기사를 쏟아냈음에도, 소비자와 외식업계가 체감하는 원가 격차와 원산지 사각지대라는 근본 과제는 매번 다음 파동까지 유예되는 구조가 고착돼 있다.
+      </p>
+    </div>
+
+    <blockquote class="pull">
+      <p>중국산 김치 보도는 위생 충격이 터질 때마다 수백~수천 건씩 분출하지만, 실제 식탁을 지배하는 변수는 보도량이 아니라 국산 대비 절반 이하인 가격 구조다.</p>
+      <footer>1996–2026 빅카인즈 보도량 및 관세청 수입통계 교차 분석 종합</footer>
+    </blockquote>
+  </section>
+
+  <!-- Section 6: Sources -->
+  <section class="sec">
+    <h2>참고 자료 및 데이터 출처</h2>
+    <ol class="sources">
+      <li>한국언론진흥재단, <a href="https://www.bigkinds.or.kr/v2/news/index.do" target="_blank" rel="noopener noreferrer">빅카인즈(BIGKinds) 뉴스검색·분석</a> (1996.01.01~2026.12.05 전체 언론사 대상 "중국산 김치", "김치" 및 4대 쟁점 교차 검색 전수 집계).</li>
+      <li>이코노미스트 (2026.08.26), <a href="https://economist.co.kr/article/view/ecn202608260017" target="_blank" rel="noopener noreferrer">‘올해 김장 어떡하나’ 중국산 ‘발암 배추’ 논란…식약처 판정은</a> (2025년 수입량 33만 6,221톤, 2026년 1~7월 19만 4,401톤, 외식업계 수입김치 사용률 44.1%/51.0%).</li>
+      <li>머니투데이 (2026.08.25), <a href="https://www.mt.co.kr/living/2026/08/25/2026082514021495623" target="_blank" rel="noopener noreferrer">‘알몸김치’ 잊을 만하니 발암물질 배추…중국산 먹거리 또 불안</a> (식약처 '2026년 수입식품 등 검사연보' 중국산 부적합 5년 연속 1위, 2025년 552건).</li>
+      <li>뉴데일리 경제 (2025.10.13), <a href="https://biz.newdaily.co.kr/site/data/html/2025/10/13/2025101300094.html" target="_blank" rel="noopener noreferrer">[단독] 김치 수출량 6.6배 中에서 사먹었다…5년간 원산지 표시 위반도 3167곳</a> (2020~2024년 연도별 중국산 김치 수입량 및 원산지 위반 통계).</li>
+      <li>한국경제 (2026.09.21), <a href="https://www.hankyung.com/article/202609218216i" target="_blank" rel="noopener noreferrer">국내산이라 자신하더니…5분 만에 알바 실수였다 돌변</a> (국립농산물품질관리원 최근 6년 원산지 표시 위반 배추김치 531건, 2위).</li>
+      <li>미디어오늘 (2026.08.30), <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=336765" target="_blank" rel="noopener noreferrer">“신선한 농작물의 고장에서 배송” 알고 보니 중국산 김치</a> (홈쇼핑·데이터쇼핑 원산지 기만 방송 심의 제재).</li>
+      <li>문화일보 (2026.10.03), <a href="https://www.munhwa.com/article/11621254" target="_blank" rel="noopener noreferrer">중국산 김치인데 ‘국내산’ 표기…원산지 표시 위반 30곳 적발</a>.</li>
+      <li>미디어오늘 (2005.10.26), <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=41187" target="_blank" rel="noopener noreferrer">언론, 먹을거리 불안 조장 ‘맞장구’</a> (2005년 기생충알 김치 파동 언론보도 검증 비평).</li>
+      <li>최경진, 한국언론진흥재단 《신문과방송》 2005년 12월호, <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11625562" target="_blank" rel="noopener noreferrer">[말라카이트그린·기생충알 김치 보도] 사실검증 없이 먼저 흥분, 전문성 부족 탓</a>.</li>
+      <li>경인일보 (2005.10.24), <a href="https://www.kyeongin.com/article/111322" target="_blank" rel="noopener noreferrer">올 중국산김치 수입 80% 급증</a> (1999~2004년 초기 중국산 김치 수입량 통계).</li>
+      <li>보안뉴스 (2008.04.11), <a href="https://www.boannews.com/news/articleView.html?idxno=9394" target="_blank" rel="noopener noreferrer">중국산 김치, 구멍뚫린 ‘안전 검사’</a> (2005~2007년 수입량 증가 및 검역 제도 변화).</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>
