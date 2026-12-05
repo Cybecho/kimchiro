@@ -1,11 +1,11 @@
 (() => {
   "use strict";
   const config = window.KIMCHIRO_CONFIG;
-  const formId = /^[a-zA-Z0-9]+$/.test(config.tallyFormId) ? config.tallyFormId : "";
-  const mount = document.querySelector("#form-mount");
+  const form = document.querySelector("#reservation-form");
+  const input = form.elements.contact;
+  const button = document.querySelector("#submit-reservation");
   const status = document.querySelector("#form-status");
   const title = document.querySelector("#hero-title");
-  const tallyOrigin = "https://tally.so";
   const params = new URLSearchParams(location.search);
   const campaign = {};
   for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
@@ -16,56 +16,97 @@
   let variant = "default";
   let variantLocked = false;
   let analytics;
-  let frame;
   let pending = [];
-  const trackedSubmissions = new Set();
   function track(name, details = {}) {
     const properties = { ...campaign, variant, ...details };
     if (analytics) analytics.capture(name, properties);
     else if (config.posthogToken && pending.length < 25) pending.push([name, properties]);
   }
 
-  function openForm() {
-    variantLocked = true;
-    if (!formId || frame) return;
-    const fields = { ...campaign, variant };
-    const formUrl = new URL("/r/" + formId, tallyOrigin);
-    formUrl.search = new URLSearchParams(fields);
-    const direct = document.createElement("a");
-    direct.href = formUrl.href;
-    direct.target = "_blank";
-    direct.rel = "noopener noreferrer";
-    direct.textContent = "신청 폼을 새 창에서 열기";
-    const embedUrl = new URL("/embed/" + formId, tallyOrigin);
-    embedUrl.search = new URLSearchParams({ ...fields, hideTitle: "1", transparentBackground: "1", alignLeft: "1" });
-    frame = document.createElement("iframe");
-    frame.title = "김치로 첫 맛보기 팩 출시 알림 신청";
-    frame.src = embedUrl.href;
-    frame.height = "480";
-    frame.referrerPolicy = "no-referrer";
-    status.replaceChildren(direct);
-    mount.append(frame);
+  const drafts = { email: "", phone: "" };
+  let method = "email";
+  let sending = false;
+  function switchMethod(next) {
+    drafts[method] = input.value;
+    method = next;
+    const byPhone = method === "phone";
+    input.type = byPhone ? "tel" : "email";
+    input.autocomplete = byPhone ? "tel" : "email";
+    input.placeholder = byPhone ? "010-1234-5678" : "name@example.com";
+    input.value = drafts[method];
+    input.setCustomValidity("");
+    document.querySelector("#contact-label").textContent = byPhone ? "휴대전화 번호" : "이메일 주소";
+    status.textContent = "";
   }
+  form.elements.method.forEach(radio => {
+    radio.addEventListener("change", () => switchMethod(radio.value));
+  });
+  if (form.elements.method.value === "phone") switchMethod("phone");
+  input.addEventListener("input", () => input.setCustomValidity(""));
+  form.addEventListener("focusin", () => { variantLocked = true; });
 
-  window.addEventListener("message", event => {
-    if (!frame || event.source !== frame.contentWindow || event.origin !== tallyOrigin) return;
-    let message = event.data;
-    if (typeof message === "string") {
-      try { message = JSON.parse(message); } catch { return; }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending) return;
+    const contact = method === "phone" ? input.value.replace(/[\s().-]/g, "") : input.value.trim();
+    if (method === "phone" && !/^(?:010\d{8}|01[16789]\d{7,8}|\+[1-9]\d{7,14})$/.test(contact)) {
+      input.setCustomValidity("010-1234-5678 또는 국가번호가 포함된 휴대전화 번호를 입력해 주세요.");
+      input.reportValidity();
+      return;
     }
-    if (message?.event !== "Tally.FormSubmitted") return;
-    const payload = message.payload;
-    if (payload?.formId !== formId || typeof payload.id !== "string" || !payload.id || trackedSubmissions.has(payload.id)) return;
-    trackedSubmissions.add(payload.id);
-    track("waitlist_submitted");
-    status.textContent = "신청을 받았습니다. 첫 맛보기 팩이 출시되면 이메일로 알려드릴게요.";
+    if (!form.reportValidity() || form.elements._honey.value) return;
+    const fields = Object.fromEntries(new FormData(form));
+    fields.contact = contact;
+    fields.method = method;
+    fields.variant = variant;
+    Object.assign(fields, campaign);
+    sending = true;
+    const controls = [...form.querySelectorAll("input, button")];
+    controls.forEach(el => { el.disabled = true; });
+    button.textContent = "사전예약 접수 중…";
+    status.textContent = "";
+    track("waitlist_click", { position: "form" });
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 20000);
+    let accepted = false;
+    try {
+      const endpoint = form.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "omit",
+        body: JSON.stringify(fields),
+        signal: timeout.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, "true"].includes(result?.success)) {
+        if (/activat/i.test(result?.message || "")) {
+          status.textContent = "접수 서비스가 운영자의 수신 인증을 기다리고 있어요. 문의·취소 링크에서 접수 여부를 확인해 주세요.";
+          return;
+        }
+        throw new Error("Unconfirmed submission");
+      }
+      accepted = true;
+      input.value = drafts.email = drafts.phone = "";
+      button.textContent = "사전예약 접수 완료";
+      status.textContent = "사전예약을 받았어요. 첫 구독 소식을 남겨주신 연락처로 알려드릴게요.";
+      track("waitlist_submitted");
+    } catch {
+      status.textContent = "접수 결과를 확인하지 못했어요. 입력한 연락처는 그대로 두었으니 다시 시도하거나 아래 문의·취소로 확인해 주세요.";
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      if (!accepted) {
+        controls.forEach(el => { el.disabled = false; });
+        button.textContent = "김치 구독 사전예약하기";
+      }
+    }
   });
 
   for (const link of document.querySelectorAll("[data-waitlist-cta]")) {
     link.addEventListener("click", () => {
       variantLocked = true;
-      track("waitlist_click", { position: link.dataset.position });
-      openForm();
+      track("reservation_section_click", { position: link.dataset.position });
     });
   }
 
@@ -81,13 +122,6 @@
     return true;
   }
   whenVisible(document.querySelector("#story-end"), () => track("story_end_view"));
-  if (formId) {
-    if (!whenVisible(mount.parentElement, openForm)) openForm();
-  } else {
-    document.querySelector("#intake-note").hidden = false;
-    status.textContent = "출시 알림 접수를 준비하고 있어요. 신청이 열리면 여기에서 이메일을 남길 수 있어요.";
-  }
-
   async function startAnalytics() {
     if (!/^phc_[A-Za-z0-9_-]+$/.test(config.posthogToken)) return;
     if (!["https://us.i.posthog.com", "https://eu.i.posthog.com"].includes(config.posthogHost)) return;
@@ -120,7 +154,7 @@
           const value = analytics.getFeatureFlag(key, { send_event: false });
           if (!["control", "test"].includes(value)) return;
           variant = value;
-          if (value === "test") title.textContent = "세 가지 김치 중 우리 집 입맛은 어느 쪽일까요?";
+          if (value === "test") title.textContent = "우리 집 입맛에 맞는 김치 구독, 사전예약하세요.";
           analytics.getFeatureFlag(key);
         });
       }

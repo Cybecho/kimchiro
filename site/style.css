@@ -12,7 +12,7 @@
 html { scroll-behavior: smooth }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); word-break: keep-all; overflow-wrap: break-word }
 a { color: inherit; text-decoration: none }
-a:focus-visible, button:focus-visible { outline: 3px solid #0079a1; outline-offset: 5px }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #0079a1; outline-offset: 5px }
 .skip { position: absolute; top: -5rem; left: 1rem; background: white; padding: .55rem 1.1rem; z-index: 3 }
 .skip:focus { top: .5rem }
 h1,h2,h3,p,dl,dd { margin: 0 }
@@ -30,25 +30,40 @@ nav a,footer>a { display: inline-flex; align-items: center; min-height: 44px }
 .nav-cta { padding: .3rem 1.25rem; border: 1px solid var(--ink); border-radius: 3rem }
 .nav-cta:hover { background: var(--ink); color: var(--paper) }
 .story-link:hover,footer>a:last-child:hover { text-decoration: underline; text-underline-offset: 4px }
-.hero { display: grid; grid-template-columns: 1fr 1.06fr; min-height: clamp(32rem,45vw,46rem) }
-.hero-copy { padding: clamp(3.3rem,6.5vw,7rem) clamp(1.75rem,4.2vw,4.5rem) clamp(3rem,6.5vw,7rem) var(--gutter); align-self: center }
+.hero { display: grid; grid-template-columns: 1.04fr 1fr }
+.hero-copy { padding: clamp(2rem,4vw,4rem) clamp(1.75rem,4.2vw,4.5rem) clamp(2rem,4vw,4rem) var(--gutter); align-self: center; min-width: 0 }
 .eyebrow { display: flex; gap: .65rem; align-items: center; color: var(--red); font-size: .9rem; font-weight: 750; letter-spacing: -.035em; line-height: 1.5 }
 .rule { width: 1.9rem; height: 2px; background: currentColor }
-h1 { font-size: clamp(3.1rem,5.15vw,6.15rem); line-height: 1.22; margin: 1.55rem 0 }
-.opening-line { display: block; font-size: .64em; line-height: 1.4; margin-bottom: .2em }
-.hero-desc,.story-text>p:not(.eyebrow),.reserve-copy>p:last-child { max-width: 33em; color: #484d43; font-size: clamp(1rem,1.2vw,1.2rem); line-height: 1.85; letter-spacing: -.025em }
-.hero-desc { max-width: 23em }
-.pack-spec { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; margin-top: 1.1rem; font-size: .95rem }
-.pack-spec strong { color: var(--leaf) }
-.pack-spec span, .hero-action small { color: #515749; font-size: .875rem }
-.hero-action { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem; margin-top: 1.7rem }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .8rem 1.7rem; border-radius: .25rem; font: 750 1rem/1.5 var(--sans); cursor: pointer }
+h1 { font-size: clamp(2.6rem,4.1vw,4.7rem); line-height: 1.2; margin: .8rem 0 .65rem }
+.hero-desc,.story-text>p:not(.eyebrow) { max-width: 33em; color: #484d43; font-size: clamp(1rem,1.15vw,1.18rem); line-height: 1.75; letter-spacing: -.025em }
+#reservation-form { max-width: 32rem; margin-top: 1.5rem }
+.method { display: block; padding: 0; margin: 0 0 .65rem; border: 0; min-width: 0 }
+.method legend,.contact-label { font-size: .9rem; font-weight: 750 }
+.method legend { float: left; padding: .6rem .9rem .6rem 0 }
+.method-choices { display: inline-flex; gap: .4rem }
+.method-choices label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: .25rem .75rem; border: 1px solid #aaa99c; border-radius: 2rem; font-size: .9rem; cursor: pointer }
+.method-choices label:has(input:checked) { border-color: var(--leaf); color: var(--leaf); background: #e6ecdf; font-weight: 700 }
+.method input,.consent input { accent-color: var(--leaf); margin: 0; }
+.contact-label { display: block; margin: .2rem 0 .25rem }
+#contact { width: 100%; min-height: 3rem; padding: .5rem .85rem; font: inherit; color: var(--ink); background: white; border: 1px solid #888d7e; border-radius: .3rem }
+.consent { display: flex; gap: .5rem; align-items: flex-start; margin: .85rem 0; color: #41483e; font-size: .87rem; line-height: 1.55; cursor: pointer }
+.consent input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; margin-top: .11rem }
+.bot-field { display: none }
+.privacy { font-size: .85rem; margin: -.35rem 0 .75rem; color: #484d43 }
+.privacy summary { cursor: pointer }
+.privacy p { margin-top: .35rem }
+.privacy a { text-decoration: underline }
+.button { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 3.2rem; padding: .65rem 1rem; border: 0; border-radius: .3rem; font: 750 1.03rem/1.5 var(--sans); cursor: pointer }
 .primary { background: var(--red); color: #fff }
 .primary:hover { background: #872312 }
+.primary:disabled { cursor: wait; opacity: .72 }
+.fine-print { margin-top: .5rem; color: #515749; font-size: .84rem }
+#reservation-form noscript a, #form-status a { text-decoration: underline }
+#form-status:not(:empty) { margin-top: .75rem; color: var(--leaf); font-weight: 650 }
 .hero-photo { position: relative; overflow: hidden; background: #79452c }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
 .story { position: relative; border-top: 1px solid #d9d7c9 }
-.story-inner,.reserve { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(2rem,7vw,8rem); padding: clamp(4rem,7.5vw,8rem) var(--gutter) }
+.story-inner { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(2rem,7vw,8rem); padding: clamp(4rem,7.5vw,8rem) var(--gutter) }
 .story-inner { max-width: 93rem; margin: auto }
 h2 { font-size: clamp(2.35rem,4.1vw,4.5rem); line-height: 1.24; margin: 1.3rem 0 }
 .story-text>p:not(.eyebrow)+p { margin-top: .8rem }
@@ -61,13 +76,8 @@ h2 { font-size: clamp(2.35rem,4.1vw,4.5rem); line-height: 1.24; margin: 1.3rem 0
 .tasting dl div { display: grid; grid-template-columns: 25% 1fr; gap: .6rem; border-top: 1px solid #a79872; padding: .75rem 0; font-size: .98rem }
 .tasting dt { font-weight: 750 }
 #story-end { position: absolute; bottom: 0; width: 1px; height: 1px }
-.reserve { background: var(--leaf); color: var(--paper); align-items: start; grid-template-columns: 1fr 1fr }
-.reserve .eyebrow { color: #ebd3a2 }
-.reserve-copy>p:last-child { color: #e6e7db; max-width: 26em }
-.form-area { background: #fff; color: var(--ink); padding: clamp(1.2rem,3vw,2.3rem); border-radius: .35rem; align-self: center; min-width: 0 }
-#form-status { margin: 0; font-size: 1rem; line-height: 1.7 }
-.form-area a { text-decoration: underline; text-underline-offset: .2em }
-#form-mount iframe { display: block; width: 100%; border: 0 }
+.story-reserve { display: inline-block; padding: .65rem 1.35rem; margin-top: 1.4rem; border: 1px solid var(--leaf); border-radius: 2rem; color: var(--leaf); font-weight: 700 }
+.story-reserve:hover { background: var(--leaf); color: white }
 footer { min-height: 5.75rem; border-top: 1px solid #c9c8ba; font-size:.94rem }
 footer .wordmark { font-size: 1.5rem }
 footer { gap: 1rem; flex-wrap: wrap }
@@ -76,19 +86,21 @@ footer { gap: 1rem; flex-wrap: wrap }
 @media(max-width: 760px) {
   .mast { min-height: 4.25rem }
   .wordmark { font-size: 1.6rem }
-  .hero,.story-inner,.reserve { grid-template-columns: 1fr }
-  .hero-copy { padding: 3rem var(--gutter) 2.6rem }
-  h1 { font-size: clamp(3rem,8.3vw,4.65rem); margin: 1.05rem 0 }
-  .hero-photo { aspect-ratio: 1.65 }
-  .hero-desc { max-width: 28em }
-  .hero-action { margin-top: 1.3rem }
-  .story-inner,.reserve { gap: 2rem }
+  .hero,.story-inner { grid-template-columns: 1fr }
+  .hero-copy { padding: 1.8rem var(--gutter) 1.7rem }
+  h1 { font-size: clamp(2.5rem,8.3vw,3.6rem); margin: .65rem 0 .55rem }
+  .hero-photo { aspect-ratio: 2.4 }
+  .hero-desc { max-width: 32em }
+  #reservation-form { margin-top: 1rem }
+  .story-inner { gap: 2rem }
   .tasting { justify-self: start; margin: 0 .2rem; width: min(calc(100% - .4rem),29rem) }
-  .form-area { width: 100% }
 }
 @media (max-width: 365px) {
   .nav-cta { padding-inline: .85rem }
   nav { gap: .65rem }
-  .hero-copy { padding-top: 2.2rem }
+  .hero-copy { padding-top: 1.3rem }
+  h1 { font-size: 2.05rem }
+  .method legend { padding-right: .55rem }
+  .method-choices label { padding-inline: .45rem }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
