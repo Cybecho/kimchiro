@@ -1,0 +1,90 @@
+:root {
+  --paper: #f7f5ed;
+  --ink: #222820;
+  --red: #ac321e;
+  --leaf: #223e32;
+  --serif: "Nanum Myeongjo", "AppleMyungjo", "Batang", "Noto Serif CJK KR", "Noto Serif KR", serif;
+  --sans: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); word-break: keep-all; overflow-wrap: break-word }
+a { color: inherit; text-decoration: none }
+a:focus-visible, button:focus-visible { outline: 3px solid #0079a1; outline-offset: 5px }
+.skip { position: absolute; top: -5rem; left: 1rem; background: white; padding: .55rem 1.1rem; z-index: 3 }
+.skip:focus { top: .5rem }
+h1,h2,h3,p,dl,dd { margin: 0 }
+h1,h2,h3 { font-family: var(--serif); letter-spacing: -.077em; font-weight: 750; text-wrap: balance }
+.mast,footer { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter) }
+.mast { min-height: 5rem; border-bottom: 1px solid #c9c8ba }
+.wordmark { display: inline-flex; align-items: center; gap: .58rem; font: 900 1.8rem/1.25 var(--sans); letter-spacing: -.095em; color: var(--red) }
+.mark { flex: 0 0 1.7rem; display: inline-block; position: relative; height: 1.6rem; width: 1.7rem; transform: rotate(-13deg) }
+.mark i { display: block; position: absolute; background: var(--red); height: .68rem; border-radius: 48% 14% 48% 14% }
+.mark i:nth-child(1) { width: 1.05rem; top: 0; left: .3rem }
+.mark i:nth-child(2) { width: 1.48rem; top: .47rem; left: .05rem }
+.mark i:nth-child(3) { width: 1.05rem; top: .96rem; left: .15rem }
+nav { display: flex; align-items: center; gap: clamp(1rem, 3.5vw, 3rem); font-size: .94rem; font-weight: 650 }
+nav a,footer>a { display: inline-flex; align-items: center; min-height: 44px }
+.nav-cta { padding: .3rem 1.25rem; border: 1px solid var(--ink); border-radius: 3rem }
+.nav-cta:hover { background: var(--ink); color: var(--paper) }
+.story-link:hover,footer>a:last-child:hover { text-decoration: underline; text-underline-offset: 4px }
+.hero { display: grid; grid-template-columns: 1fr 1.06fr; min-height: clamp(32rem,45vw,46rem) }
+.hero-copy { padding: clamp(3.3rem,6.5vw,7rem) clamp(1.75rem,4.2vw,4.5rem) clamp(3rem,6.5vw,7rem) var(--gutter); align-self: center }
+.eyebrow { display: flex; gap: .65rem; align-items: center; color: var(--red); font-size: .9rem; font-weight: 750; letter-spacing: -.035em; line-height: 1.5 }
+.rule { width: 1.9rem; height: 2px; background: currentColor }
+h1 { font-size: clamp(3.1rem,5.15vw,6.15rem); line-height: 1.22; margin: 1.55rem 0 }
+.hero-desc,.story-text>p:not(.eyebrow),.reserve-copy>p:last-child { max-width: 33em; color: #484d43; font-size: clamp(1rem,1.2vw,1.2rem); line-height: 1.85; letter-spacing: -.025em }
+.hero-desc { max-width: 23em }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .8rem 1.7rem; border-radius: .25rem; font: 750 1rem/1.5 var(--sans); cursor: pointer }
+.primary { margin-top: 2rem; background: var(--red); color: #fff }
+.primary:hover { background: #872312 }
+.hero-photo { position: relative; overflow: hidden; background: #79452c }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.story { position: relative; border-top: 1px solid #d9d7c9 }
+.story-inner,.reserve { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(2rem,7vw,8rem); padding: clamp(4rem,7.5vw,8rem) var(--gutter) }
+.story-inner { max-width: 93rem; margin: auto }
+h2 { font-size: clamp(2.35rem,4.1vw,4.5rem); line-height: 1.24; margin: 1.3rem 0 }
+.story-text>p:not(.eyebrow)+p { margin-top: .8rem }
+.tasting { width: min(100%,29rem); justify-self: center; position: relative; padding: clamp(1.4rem,3.1vw,3.5rem); background: #e9d7a0; color: #383426; border: 1px solid #bcae86; box-shadow: .4rem .45rem 0 #e6e0cb; transform: rotate(1deg) }
+.card-folio { display: flex; justify-content: space-between; gap: .7rem; align-items: center; padding-bottom: .65rem; border-bottom: 2px solid; font-size: .88rem; font-weight: 750 }
+.card-folio span:last-child { font-weight: 500 }
+.tasting h3 { margin: 1.3rem 0 .2rem; font-size: clamp(2.4rem,3.6vw,3.9rem); line-height: 1.2 }
+.card-lede { font-size: .98rem; font-family: var(--serif) }
+.tasting dl { margin-top: 1.5rem }
+.tasting dl div { display: grid; grid-template-columns: 25% 1fr; gap: .6rem; border-top: 1px solid #a79872; padding: .75rem 0; font-size: .98rem }
+.tasting dt { font-weight: 750 }
+#story-end { position: absolute; bottom: 0; width: 1px; height: 1px }
+.reserve { background: var(--leaf); color: var(--paper); align-items: start; grid-template-columns: 1fr 1fr }
+.reserve .eyebrow { color: #ebd3a2 }
+.reserve-copy>p:last-child { color: #e6e7db; max-width: 26em }
+.form-area { background: #fff; color: var(--ink); padding: clamp(1.2rem,3vw,2.3rem); border-radius: .35rem; align-self: center; min-width: 0 }
+#form-status { margin: 0; font-size: 1rem; line-height: 1.7 }
+.form-area a { text-decoration: underline; text-underline-offset: .2em }
+#form-mount iframe { display: block; width: 100%; border: 0 }
+footer { min-height: 5.75rem; border-top: 1px solid #c9c8ba; font-size:.94rem }
+footer .wordmark { font-size: 1.5rem }
+footer { gap: 1rem; flex-wrap: wrap }
+.credit { font-size: .83rem; margin-right: auto; color: #515749 }
+.credit a { text-decoration: underline; text-underline-offset: .2em }
+@media(max-width: 760px) {
+  .mast { min-height: 4.25rem }
+  .wordmark { font-size: 1.6rem }
+  .hero,.story-inner,.reserve { grid-template-columns: 1fr }
+  .hero-copy { padding: 3rem var(--gutter) 2.6rem }
+  h1 { font-size: clamp(3rem,8.3vw,4.65rem); margin: 1.05rem 0 }
+  .hero-photo { aspect-ratio: 1.65 }
+  .hero-desc { max-width: 28em }
+  .primary { margin-top: 1.3rem }
+  .story-inner,.reserve { gap: 2rem }
+  .desktop-break { display: none }
+  .tasting { justify-self: start; margin: 0 .2rem; width: min(calc(100% - .4rem),29rem) }
+  .form-area { width: 100% }
+}
+@media (max-width: 365px) {
+  .nav-cta { padding-inline: .85rem }
+  nav { gap: .65rem }
+  .hero-copy { padding-top: 2.2rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
