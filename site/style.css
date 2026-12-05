@@ -62,6 +62,44 @@ img { display: block; max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 
+/* 2000년대 한컴오피스 '첫 글자 장식'(Drop Cap) — 궁서체 2줄 큰 글씨 본문 공통 */
+.drop-cap::first-letter,
+.bbs-chapter > p:first-of-type::first-letter,
+.story-prologue > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--gungsuh);
+  font-size: 2.9em;
+  line-height: 0.88;
+  font-weight: 400;
+  color: var(--brown-dark);
+  padding: 2px 4px 4px 1px;
+  margin: 2px 7px 0 0;
+  border-bottom: 2px solid var(--accent-red);
+}
+.drop-cap::after,
+.bbs-chapter > p:first-of-type::after,
+.story-prologue > p:first-of-type::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.drop-cap-sm::first-letter {
+  float: left;
+  font-family: var(--gungsuh);
+  font-size: 2.35em;
+  line-height: 0.9;
+  font-weight: 400;
+  color: var(--brown-dark);
+  padding: 1px 3px 3px 0;
+  margin: 1px 6px 0 0;
+  border-bottom: 2px solid var(--primary);
+}
+.drop-cap-sm::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
 /* 900px 중앙 고정 폭 (소백산 오정주 실측 폭) */
 .oj-wrap {
   max-width: 900px;
@@ -776,151 +814,52 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .comic-profile-copy p + p { margin-top: 4px; font-size: 12.5px; color: var(--ink-body); }
 
-/* 2000년대 바탕체 캐릭터 설정집 · 플롯 서사 박스 */
-.banjang-dossier {
-  border: 1px solid #777777;
-  outline: 1px solid #DCD6C8;
+/* 2000년대 바탕체 깍두기 반장 프롤로그 (간결한 여정 예고) */
+.story-prologue-box {
+  border: 1px solid #8A7A62;
+  outline: 1px solid #E2DBCE;
   outline-offset: 2px;
-  background: #FFFFFF;
-  padding: 13px 14px;
+  background: #FFFDF8;
+  padding: 14px 16px;
   font-family: var(--batang);
   color: var(--ink-primary);
-  line-height: 1.76;
 }
-.dossier-head {
+.prologue-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 6px;
-  border-bottom: 2px solid var(--primary);
+  border-bottom: 1px dashed #B59F7B;
   padding-bottom: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
 }
-.dossier-head h2 {
-  font: 700 17px/1.35 var(--batang);
+.prologue-head h2 {
+  font: 700 16px/1.35 var(--batang);
   color: var(--brown-dark);
-  letter-spacing: 0.02em;
 }
-.dossier-head span {
+.prologue-head span {
   font: 700 11.5px/1 var(--batang);
   color: var(--terracotta);
 }
-.dossier-quote {
-  background: #FAF6EC;
-  border: 1px dashed #B59F7B;
-  padding: 9px 11px;
-  margin-bottom: 12px;
-  font: 700 13.5px/1.7 var(--batang);
-  color: var(--ink-primary);
-  text-align: center;
-}
-.dossier-quote b { color: var(--accent-red); }
-
-.dossier-spec-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 2px solid #5C4326;
-  border-bottom: 1px solid #888888;
-  margin-bottom: 12px;
-  font-family: var(--batang);
-  font-size: 12.5px;
-}
-.dossier-spec-table th, .dossier-spec-table td {
-  border-bottom: 1px dotted #CFC9BC;
-  padding: 6px 9px;
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.65;
-}
-.dossier-spec-table th {
-  width: 104px;
-  background: #F4F0E7;
-  color: var(--brown-dark);
-  font-weight: 700;
-  border-right: 1px solid #DDD6C7;
-  white-space: nowrap;
-}
-.dossier-spec-table td b { color: var(--accent-red); }
-
-.plot-flow-box {
-  border: 1px solid #9A8A70;
-  background: #FBF9F4;
-  padding: 8px 10px;
-  margin: 10px 0 12px;
-  font: 700 12.5px/1.75 var(--batang);
-  color: var(--brown-dark);
-  text-align: center;
-}
-.plot-flow-box .arr { color: var(--accent-red); padding: 0 3px; }
-
-.dossier-body {
-  font-family: var(--batang);
-  font-size: 13px;
-  line-height: 1.78;
+.story-prologue {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.dossier-body h3 {
-  font: 700 14px/1.45 var(--batang);
-  color: var(--brown-dark);
-  border-left: 3px solid var(--primary);
-  padding-left: 7px;
-  margin-top: 4px;
-}
-.dossier-body p b { color: var(--accent-red); }
-
-.journey-fold {
-  margin-top: 12px;
-  border: 1px solid #999999;
-  background: #FDFCF9;
-}
-.journey-fold summary {
-  cursor: pointer;
-  background: #EFECE4;
-  border-bottom: 1px solid #CCCCCC;
-  padding: 7px 10px;
-  font: 700 13px/1.4 var(--batang);
-  color: var(--brown-dark);
-}
-.journey-fold summary:hover { background: #E6E0D2; }
-.journey-table {
-  width: 100%;
-  border-collapse: collapse;
   font-family: var(--batang);
-  font-size: 12px;
-}
-.journey-table th, .journey-table td {
-  border: 1px solid #D4CEC2;
-  padding: 6px 8px;
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.6;
-}
-.journey-table thead th {
-  background: #F5F2EA;
-  color: var(--brown-dark);
-  font-weight: 700;
-  text-align: center;
-}
-.journey-table td.step-col {
-  width: 118px;
-  font-weight: 700;
-  color: var(--primary);
-  background: #FAF8F3;
-  white-space: nowrap;
-}
-.dossier-closing {
-  margin-top: 12px;
-  padding: 9px 11px;
-  border-top: 1px dashed #B59F7B;
-  border-bottom: 1px dashed #B59F7B;
-  background: #FAF8F2;
-  font: 700 13px/1.72 var(--batang);
+  font-size: 13.5px;
+  line-height: 1.82;
   color: var(--ink-primary);
 }
-.dossier-closing b { color: var(--accent-red); }
+.story-prologue b { color: var(--accent-red); }
+.prologue-teaser {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dotted #C6B79E;
+  font: 700 13px/1.6 var(--batang);
+  color: var(--primary);
+  text-align: right;
+}
 
 .comic-index-table {
   width: 100%;
@@ -1106,8 +1045,6 @@ img { display: block; max-width: 100%; height: auto; }
   .persona-thumbs, .mini-boards { grid-template-columns: 1fr; }
   .dc-table th { width: 88px; font-size: 11.5px; }
   .comic-profile { flex-direction: column; text-align: center; }
-  .dossier-spec-table th { width: 84px; font-size: 11.5px; }
-  .journey-table td.step-col { width: 88px; white-space: normal; font-size: 11.5px; }
   .bar-cell { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
