@@ -128,6 +128,15 @@
   for (const tab of docentTabs) {
     tab.addEventListener("click", () => selectDocent(tab.dataset.docentTab, true));
   }
+  for (const jump of document.querySelectorAll("[data-jump-docent]")) {
+    jump.addEventListener("click", () => selectDocent(jump.dataset.jumpDocent, true));
+  }
+  const bookmarkBtn = document.querySelector("#bookmark-btn");
+  if (bookmarkBtn) {
+    bookmarkBtn.addEventListener("click", () => {
+      alert("Ctrl+D (Mac은 Cmd+D)를 눌러 '김치로'를 즐겨찾기에 추가해 주세요!");
+    });
+  }
 
   function whenVisible(element, callback) {
     if (!("IntersectionObserver" in window)) return false;
