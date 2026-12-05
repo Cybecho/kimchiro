@@ -110,6 +110,25 @@
     });
   }
 
+  const docentTabs = [...document.querySelectorAll("[data-docent-tab]")];
+  const docentPanels = [...document.querySelectorAll("[data-docent-panel]")];
+  function selectDocent(id, byUser = false) {
+    for (const tab of docentTabs) {
+      const active = tab.dataset.docentTab === id;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    }
+    for (const panel of docentPanels) {
+      const active = panel.dataset.docentPanel === id;
+      panel.classList.toggle("is-active", active);
+      panel.hidden = !active;
+    }
+    if (byUser) track("docent_card_view", { card: id });
+  }
+  for (const tab of docentTabs) {
+    tab.addEventListener("click", () => selectDocent(tab.dataset.docentTab, true));
+  }
+
   function whenVisible(element, callback) {
     if (!("IntersectionObserver" in window)) return false;
     const observer = new IntersectionObserver(entries => {

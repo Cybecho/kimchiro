@@ -4,27 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="전국의 작은 생산자가 담근 국산 김치를 맛과 산지 이야기와 함께 만나는 김치로 구독. 이메일이나 휴대전화 번호로 사전예약하세요.">
+  <meta name="description" content="깍두기 반장이 찾아낸 집안의 손맛과 작은 생산자의 100% 국산 김치를 기원·산지·맛의 도슨트 카드와 함께 정기적으로 만나는 김치로 구독. 무료 사전예약하세요.">
   <title>김치로 | 국산 김치 구독 사전예약</title>
-  <link rel="stylesheet" href="./style.css?v=reserve-1">
-  <script src="./config.js?v=reserve-1" defer></script>
-  <script src="./app.js?v=reserve-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=reserve-3">
+  <script src="./config.js?v=reserve-3" defer></script>
+  <script src="./app.js?v=reserve-3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#reservation-form">사전예약 양식으로 건너뛰기</a>
   <header class="mast">
     <a class="wordmark" href="#top" aria-label="김치로 처음으로"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>김치로</a>
     <nav aria-label="주 메뉴">
-      <a class="story-link" href="#story">구독 소개</a>
+      <a class="story-link" href="#why">왜 김치로인가</a>
+      <a class="story-link" href="#docent">김치 도슨트</a>
+      <a class="story-link" href="#story">구독 방식</a>
       <a class="nav-cta" href="#reserve" data-waitlist-cta data-position="header">사전예약</a>
     </nav>
   </header>
+
   <main>
+    <!-- 0. HERO & PRE-REGISTRATION (Preserved 100% functional) -->
     <section class="hero" id="reserve" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="rule"></span>전국의 작은 생산자가 담근 국산 김치</p>
+        <p class="eyebrow"><span class="rule"></span>집안의 손맛을 100% 국산 재료로 잇는 구독</p>
         <h1 id="hero-title">김치 구독 사전예약</h1>
-        <p class="hero-desc">연락처를 남겨주시면 첫 구독의 김치와 가격, 배송 일정을 정해지는 대로 알려드려요.</p>
+        <p class="hero-desc">가격과 주기를 정하기 전, 이런 국산 김치 구독을 기다리는 분을 찾고 있어요. 연락처를 남겨주시면 첫 구독 소식을 가장 먼저 알려드려요.</p>
         <form id="reservation-form" method="post" action="https://formsubmit.co/thquddnr123@gmail.com" aria-labelledby="hero-title">
           <input type="hidden" name="_subject" value="[김치로] 구독 사전예약">
           <input type="hidden" name="_url" value="https://cybecho.github.io/kimchiro/">
@@ -46,31 +50,278 @@
           <noscript><p>자바스크립트를 끈 경우 <a href="mailto:thquddnr123@gmail.com?subject=김치로%20구독%20사전예약">이메일로 사전예약</a>해 주세요.</p></noscript>
         </form>
       </div>
-      <div class="hero-photo"><img src="./assets/kimchi.webp" alt="붉은 양념 사이로 배춧잎의 결이 보이는 김치" fetchpriority="high"></div>
+      <div class="hero-photo">
+        <img src="./assets/kimchi.webp" alt="붉은 양념 사이로 배춧잎의 결이 보이는 김치" fetchpriority="high">
+      </div>
     </section>
-    <section class="story" id="story" aria-labelledby="story-title">
-      <div class="story-inner">
-        <div class="story-text">
-          <p class="eyebrow"><span class="rule"></span>김치로는 어떤 구독인가요?</p>
-          <h2 id="story-title">김치 한 통을 고를 때,<br>맛부터 알고 싶으니까.</h2>
-          <p>사진만 보고 주문했는데 우리 집 입맛에는 너무 맵거나 익었던 적 있나요? 김치로는 전국의 작은 생산자가 담근 국산 김치를 골라, 맛과 재료 산지를 소개하는 카드와 함께 정기적으로 보내는 구독을 준비해요.</p>
-          <p>한 통을 사기 전에 먹어보고 싶은 분을 위해 첫 만남은 맛보기 팩으로 준비하고 있어요. 어느 집 김치가 덜 맵고, 어느 집 김치에 젓갈 맛이 깊은지 먹어보며 내 취향을 찾을 수 있게요.</p>
-          <a class="story-reserve" href="#reserve" data-waitlist-cta data-position="story">김치 구독 사전예약하기</a>
+
+    <!-- 1. WHY KIMCHIRO: RELATABLE EVERYDAY PROBLEM FRAMING -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="eyebrow"><span class="rule"></span>우리가 김치로를 시작한 이유</p>
+          <h2 id="why-title">매일 밥상에 올리면서도,<br>막상 고를 땐 늘 망설여지는 음식.</h2>
+          <p class="section-lead">직접 김장하는 집은 해마다 줄고, 김치는 어느새 ‘사 먹는 음식’이 되었습니다. 그런데 막상 우리 집 식탁에 올릴 김치를 고르려면, 누구도 속 시원히 답해주지 않는 세 가지 벽을 만나게 됩니다.</p>
         </div>
-        <article class="tasting" aria-labelledby="card-title">
-          <div class="card-folio"><span>김치 도슨트</span><span>맛 안내 카드 예시</span></div>
-          <h3 id="card-title">순한 배추김치</h3>
-          <p class="card-lede">신맛보다 배추의 단맛을 좋아한다면 이 김치부터.</p>
-          <dl>
-            <div><dt>맵기</dt><dd>순한 편 · 고춧가루의 칼칼함이 살짝</dd></div>
-            <div><dt>숙성</dt><dd>갓 담근 맛 · 아삭하고 신맛은 약하게</dd></div>
-            <div><dt>한 끼</dt><dd>따뜻한 흰밥에 한 점 올려 첫맛을 보세요.</dd></div>
-          </dl>
-        </article>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <span class="problem-num">01</span>
+            <h3>속까지 국산인지,<br>따져 묻기가 애매합니다</h3>
+            <p>쇼핑몰에 ‘국산’이라 적힌 김치도 배추뿐 아니라 고춧가루와 양념까지 국산인지는 알기 어렵습니다. 지난해 중국산 수입 김치는 33만 6천 톤으로 역대 최대를 기록했지만, 가게에 직접 묻자니 까다로운 손님으로 보일까 망설여집니다. 결국 맘카페와 지인에게 조용히 물어보는 게 전부였습니다.</p>
+            <p class="problem-note">먹거리에 신중한 마음이 눈치 볼 일이 되어선 안 됩니다.</p>
+          </article>
+
+          <article class="problem-card">
+            <span class="problem-num">02</span>
+            <h3>뚜껑을 열기 전엔<br>우리 집 입맛인지 모릅니다</h3>
+            <p>같은 배추 포기김치라도 어느 집은 달큰하고, 어느 집은 젓갈이 깊고, 어떤 날은 갓 버무린 김치가, 어떤 날은 이미 푹 익은 김치가 도착합니다. 사진과 별점만 보고 3kg 한 통을 덜컥 샀다가, 입에 맞지 않아 냉장고 구석에서 쉬어버린 경험이 누구나 한 번쯤 있습니다.</p>
+            <p class="problem-note">김치를 사 먹는 열 명 중 일곱이 “사기 전 맛을 알기 어렵다”고 말합니다.</p>
+          </article>
+
+          <article class="problem-card">
+            <span class="problem-num">03</span>
+            <h3>인터넷엔 없는 집안의 손맛,<br>사라지기 전에 식탁으로</h3>
+            <p>김장을 그만두는 집은 해마다 늘고, 마트 매대는 두세 개 대기업 공장 김치가 채우고 있습니다. 정작 전국 각 가정에 대대로 내려오는 특별한 김치 레시피와 100% 국산 재료로 묵묵히 담그는 손맛은 기록되지 못한 채 우리 식탁에서 멀어지고 있습니다.</p>
+            <p class="problem-note">우리가 아는 김치의 맛은 전체의 아주 작은 일부일 뿐입니다.</p>
+          </article>
+        </div>
+
+        <blockquote class="manifesto">
+          <p>“김치로의 목표는 국산 김치를 <strong>‘확인해야 하는 걱정거리’</strong>가 아니라 <strong>‘골라 먹는 즐거움’</strong>으로 바꾸는 것입니다.<br>다시 고르고 묻지 않아도, 믿을 수 있는 국산 김치가 식탁에 끊기지 않도록.”</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 2. KIMCHI DOCENT: ORIGIN, CULTURAL MEANING, TASTE & PAIRING -->
+    <section class="docent" id="docent" aria-labelledby="docent-title">
+      <div class="section-inner">
+        <div class="docent-top">
+          <div class="section-head">
+            <p class="eyebrow"><span class="rule"></span>김치 도슨트 · KIMCHI DOCENT</p>
+            <h2 id="docent-title">김치를 하나의 작품처럼<br>해설해 드립니다.</h2>
+            <p class="section-lead">와인에 소믈리에가, 전시에 도슨트가 있듯 김치로 상자에는 <strong>김치 도슨트 카드</strong>가 함께 들어갑니다. <strong>누가 만든 레시피인지, 배추·고춧가루·마늘·젓갈은 어디서 왔는지, 왜 이번 계절에 골랐는지</strong>까지 한 장의 카드로 해설해 드립니다.</p>
+          </div>
+          <div class="docent-switcher" role="tablist" aria-label="김치 도슨트 예시 선택">
+            <button type="button" class="docent-tab is-active" role="tab" aria-selected="true" aria-controls="panel-haenam" id="tab-haenam" data-docent-tab="haenam">
+              <span class="tab-region">전남 해남 · 남도식</span>
+              <span class="tab-name">해풍 배추 멸치젓 포기김치</span>
+            </button>
+            <button type="button" class="docent-tab" role="tab" aria-selected="false" aria-controls="panel-jungbu" id="tab-jungbu" data-docent-tab="jungbu">
+              <span class="tab-region">서울·경기 · 중부식</span>
+              <span class="tab-name">배·무채 맑은 배추김치</span>
+            </button>
+            <button type="button" class="docent-tab" role="tab" aria-selected="false" aria-controls="panel-yeosu" id="tab-yeosu" data-docent-tab="yeosu">
+              <span class="tab-region">전남 여수 · 제철 별미</span>
+              <span class="tab-name">알싸한 돌산 갓김치</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DOCENT PANEL 1: HAENAM -->
+        <div class="docent-stage is-active" role="tabpanel" id="panel-haenam" aria-labelledby="tab-haenam" data-docent-panel="haenam">
+          <div class="docent-essay">
+            <div class="essay-tag">CURATION NOTE 01 · 남도의 바다와 겨울 해풍</div>
+            <h3>왜 남도 김치는 젓갈이 깊고 묵직할까요?</h3>
+            <div class="essay-block">
+              <h4>이 김치의 기원</h4>
+              <p>한반도 끝자락 해남은 겨울에도 땅이 쉬이 얼지 않는 온화한 해풍 덕분에, 배추 속이 노랗고 단단하며 당도가 높습니다. 기온이 따뜻한 남도에서는 김치가 빠르게 시어지는 것을 막고 깊은 감칠맛을 오래 지키기 위해, 맑은 새우젓 대신 <strong>직접 삭힌 멸치젓·황석어젓과 찹쌀풀</strong>을 넉넉히 쓰는 전통이 자리 잡았습니다.</p>
+            </div>
+            <div class="essay-block">
+              <h4>왜 이 김치가 흥미롭고 유의미한가</h4>
+              <p>대형 공장의 표준화된 김치는 호불호를 줄이기 위해 젓갈의 개성을 덜어내고 단맛을 올리곤 합니다. 이 김치는 반대로 <strong>남도의 바다와 시간이 빚은 본래의 결</strong>을 그대로 지켰습니다. 갓 담갔을 땐 진하고 고소한 밥도둑으로, 냉장고에서 열흘쯤 익히면 국물까지 시원한 묵은지로 두 번의 표정을 보여줍니다.</p>
+            </div>
+            <div class="origin-strip">
+              <span class="origin-badge">100% 국산 산지 기록</span>
+              <span>배추 · 전남 해남 해풍배추</span>
+              <span>고춧가루 · 경북 영양 태양초</span>
+              <span>젓갈 · 남해안 멸치·황석어 숙성젓</span>
+            </div>
+          </div>
+
+          <article class="tasting" aria-label="전남 해남 해풍 배추 멸치젓 포기김치 도슨트 카드">
+            <div class="card-folio"><span>KIMCHI DOCENT · NO.01</span><span>전남 해남</span></div>
+            <h3>해풍 배추<br>멸치젓 포기김치</h3>
+            <p class="card-lede">달큰한 해풍 배추에 남도 젓갈의 깊은 감칠맛을 겹겹이 올렸습니다.</p>
+            <div class="taste-meters" aria-label="맛 프로파일">
+              <div class="meter"><span>맵기</span><div class="bar"><i style="width:60%"></i></div><strong>3 / 5</strong></div>
+              <div class="meter"><span>단맛</span><div class="bar"><i style="width:30%"></i></div><strong>1.5 / 5</strong></div>
+              <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:90%"></i></div><strong>4.5 / 5</strong></div>
+              <div class="meter"><span>산미</span><div class="bar"><i style="width:40%"></i></div><strong>2 / 5</strong></div>
+            </div>
+            <div class="ferment-track" aria-label="출고 시 숙성 단계">
+              <span class="ferment-label">출고 숙성</span>
+              <ol class="ferment-steps">
+                <li class="is-now">갓 담근</li>
+                <li>살짝 익은</li>
+                <li>잘 익은</li>
+                <li>푹 익은</li>
+              </ol>
+            </div>
+            <dl>
+              <div><dt>이번 계절 선정</dt><dd>서리 맞은 겨울 해풍 배추의 단맛이 가장 깊어지는 12월의 첫 상자</dd></div>
+              <div><dt>어울리는 끼니</dt><dd>갓 지은 흰쌀밥에 길게 찢어 올리거나, 삼겹 수육·군고구마와 곁들여 보세요.</dd></div>
+              <div><dt>보관 팁</dt><dd>도착 3일 뒤부터 젓갈 향이 배추 속으로 부드럽게 스며듭니다.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- DOCENT PANEL 2: JUNGBU -->
+        <div class="docent-stage" role="tabpanel" id="panel-jungbu" aria-labelledby="tab-jungbu" data-docent-panel="jungbu" hidden>
+          <div class="docent-essay">
+            <div class="essay-tag">CURATION NOTE 02 · 사계절의 균형, 중부식 집김치</div>
+            <h3>설탕 없이 시원하고 맑은 맛은 어떻게 태어날까요?</h3>
+            <div class="essay-block">
+              <h4>이 김치의 기원</h4>
+              <p>서울과 경기·충청을 잇는 중부 지방은 사계절 기온 차가 뚜렷하고 내륙의 채소와 과일이 풍성했습니다. 진한 생선젓 대신 <strong>광천 추젓(새우젓)과 황태·다시마 육수, 아삭한 무채와 배</strong>로 맑고 시원한 국물 맛을 내는 중부식 김치가 대대로 이어져 온 배경입니다.</p>
+            </div>
+            <div class="essay-block">
+              <h4>왜 이 김치가 흥미롭고 유의미한가</h4>
+              <p>“시판 김치는 너무 달거나 자극적이라 아이와 함께 먹기 어렵다”는 신세대 어머니들의 목소리에서 찾은 기준점입니다. 인공 감미료나 과한 젓갈 향 없이 <strong>재료 본연의 아삭함과 맑은 감칠맛</strong>으로 승부해, 온 가족이 매일 질리지 않고 손이 가는 집김치의 원형을 되살립니다.</p>
+            </div>
+            <div class="origin-strip">
+              <span class="origin-badge">100% 국산 산지 기록</span>
+              <span>배추 · 강원 고랭지/충북 괴산</span>
+              <span>고춧가루 · 충북 음성</span>
+              <span>젓갈 · 충남 광천 국산 새우젓</span>
+            </div>
+          </div>
+
+          <article class="tasting" aria-label="배·무채 맑은 배추김치 도슨트 카드">
+            <div class="card-folio"><span>KIMCHI DOCENT · NO.02</span><span>서울·경기 중부식</span></div>
+            <h3>배·무채<br>맑은 배추김치</h3>
+            <p class="card-lede">신맛과 자극을 덜어내고, 배추의 아삭함과 시원한 국물 결을 살렸습니다.</p>
+            <div class="taste-meters" aria-label="맛 프로파일">
+              <div class="meter"><span>맵기</span><div class="bar"><i style="width:40%"></i></div><strong>2 / 5</strong></div>
+              <div class="meter"><span>단맛</span><div class="bar"><i style="width:50%"></i></div><strong>2.5 / 5</strong></div>
+              <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:40%"></i></div><strong>2 / 5</strong></div>
+              <div class="meter"><span>산미</span><div class="bar"><i style="width:30%"></i></div><strong>1.5 / 5</strong></div>
+            </div>
+            <div class="ferment-track" aria-label="출고 시 숙성 단계">
+              <span class="ferment-label">출고 숙성</span>
+              <ol class="ferment-steps">
+                <li>갓 담근</li>
+                <li class="is-now">살짝 익은</li>
+                <li>잘 익은</li>
+                <li>푹 익은</li>
+              </ol>
+            </div>
+            <dl>
+              <div><dt>이번 계절 선정</dt><dd>겨울 김장이 물릴 무렵, 온 가족이 부담 없이 먹는 맑은 기준점</dd></div>
+              <div><dt>어울리는 끼니</dt><dd>아이 반찬, 맑은 소고기뭇국, 따끈한 잔치국수와 가장 자연스럽게 어울립니다.</dd></div>
+              <div><dt>보관 팁</dt><dd>김칫국물이 맑고 시원해 다 먹은 뒤 국수 육수나 동치미처럼 곁들여도 좋습니다.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <!-- DOCENT PANEL 3: YEOSU -->
+        <div class="docent-stage" role="tabpanel" id="panel-yeosu" aria-labelledby="tab-yeosu" data-docent-panel="yeosu" hidden>
+          <div class="docent-essay">
+            <div class="essay-tag">CURATION NOTE 03 · 화산 토양과 바닷바람의 제철 별미</div>
+            <h3>배추김치 너머, 우리 땅의 사계절 김치를 만납니다</h3>
+            <div class="essay-block">
+              <h4>이 김치의 기원</h4>
+              <p>여수 돌산도의 붉은 알칼리성 토양과 해풍을 맞고 자란 갓은 일반 갓보다 섬유질이 부드럽고 특유의 톡 쏘는 매운향(시니그린)이 유독 깊습니다. 겨우내 먹던 배추김치에 식탁이 익숙해질 무렵, 입맛을 단번에 깨워주는 남도 가정의 오랜 별미 김치입니다.</p>
+            </div>
+            <div class="essay-block">
+              <h4>왜 이 김치가 흥미롭고 유의미한가</h4>
+              <p>한국에는 배추김치 말고도 수십 가지 제철·집안 김치가 존재합니다. 김치로는 <strong>‘깍두기 반장’이 직접 전국의 작은 생산자와 각 집안의 비법 김치를 찾아다니며 기록하는 이야기</strong>를 구독으로 잇습니다. 매번 같은 배추김치만 반복하는 식탁에 계절의 리듬과 발견의 즐거움을 더합니다.</p>
+            </div>
+            <div class="origin-strip">
+              <span class="origin-badge">100% 국산 산지 기록</span>
+              <span>갓 · 전남 여수 돌산 청갓</span>
+              <span>고춧가루 · 전남 해남</span>
+              <span>액젓 · 여수 국산 멸치액젓</span>
+            </div>
+          </div>
+
+          <article class="tasting" aria-label="여수 돌산 갓김치 도슨트 카드">
+            <div class="card-folio"><span>KIMCHI DOCENT · NO.03</span><span>전남 여수 돌산</span></div>
+            <h3>알싸한<br>돌산 갓김치</h3>
+            <p class="card-lede">코끝을 스치는 갓의 향이 숙성될수록 깊고 부드러운 감칠맛으로 풀립니다.</p>
+            <div class="taste-meters" aria-label="맛 프로파일">
+              <div class="meter"><span>맵기</span><div class="bar"><i style="width:70%"></i></div><strong>3.5 / 5</strong></div>
+              <div class="meter"><span>단맛</span><div class="bar"><i style="width:20%"></i></div><strong>1 / 5</strong></div>
+              <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:80%"></i></div><strong>4 / 5</strong></div>
+              <div class="meter"><span>산미</span><div class="bar"><i style="width:50%"></i></div><strong>2.5 / 5</strong></div>
+            </div>
+            <div class="ferment-track" aria-label="출고 시 숙성 단계">
+              <span class="ferment-label">출고 숙성</span>
+              <ol class="ferment-steps">
+                <li>갓 담근</li>
+                <li>살짝 익은</li>
+                <li class="is-now">잘 익은</li>
+                <li>푹 익은</li>
+              </ol>
+            </div>
+            <dl>
+              <div><dt>이번 계절 선정</dt><dd>봄·초겨울 갓이 가장 연할 때, 배추김치 사이 식탁의 리듬을 바꾸는 별미</dd></div>
+              <div><dt>어울리는 끼니</dt><dd>삼겹살 구이, 짜장라면, 뜨끈한 감자수제비 옆에 한 젓가락이면 식탁이 달라집니다.</dd></div>
+              <div><dt>보관 팁</dt><dd>살짝 익어 톡 쏘는 탄산감이 올라올 때(제조 4~7일 차)가 가장 맛있습니다.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <p class="docent-footnote">※ 위 3종은 김치로가 준비 중인 도슨트 큐레이션 구성 예시입니다. 실제 첫 구독의 라인업·중량·가격은 사전예약자분들께 가장 먼저 공개합니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS: DUAL VALUE (DISCOVERY + EFFORTLESS SUPPLY) & KAKDUGI BANJANG -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="eyebrow"><span class="rule"></span>김치로가 문제를 푸는 방식</p>
+          <h2 id="story-title">발견하는 즐거움과,<br>끊기지 않는 식탁의 편안함.</h2>
+          <p class="section-lead">“매번 새로운 김치를 먹는 것도 좋지만, 결국 우리 집 김치가 떨어지지 않게 믿고 편하게 받아먹고 싶어요.” 김치로는 <strong>김치 편집숍의 발견</strong>과 <strong>정기구독의 편안함</strong>을 함께 설계합니다.</p>
+        </div>
+
+        <ol class="journey">
+          <li>
+            <span class="step-tag">STEP 01 · 깍두기 반장이 찾아간다</span>
+            <h3>여러 가정의 대대로 내려오는 김치 레시피를 직접 만나 기록합니다</h3>
+            <p>김치로 인스타그램의 ‘깍두기 반장’이 직접 가정을 찾아가 집집마다의 김장 과정과 손맛, 담그는 사람의 이야기를 인터뷰로 기록합니다. 인터넷에는 없는 진짜 집김치의 레시피를 모으는 일부터 시작합니다.</p>
+          </li>
+          <li>
+            <span class="step-tag">STEP 02 · 국산 재료 · 위생 제조</span>
+            <h3>선별한 레시피를 산지 확인된 국산 재료로, 안전하게 그대로 담급니다</h3>
+            <p>계절마다·가정마다 특별한 김치를 골라 배추·고춧가루·마늘·젓갈 산지를 모두 확인한 국산 재료로, 위생 기준을 갖춘 제조사에서 레시피 그대로 만듭니다. 큰 통 전, 소량 ‘맛보기 팩’으로 내 입맛부터 찾을 수 있게 준비합니다.</p>
+          </li>
+          <li>
+            <span class="step-tag">STEP 03 · 도슨트 카드와 정기 구독</span>
+            <h3>다시 고르고 묻지 않아도, 우리 집 속도에 맞춰 끊기지 않고 도착합니다</h3>
+            <p>상자마다 누가 만들었는지·재료 산지·선정 이유를 담은 ‘김치 도슨트’ 카드를 함께 보냅니다. 김치냉장고 부담 없이 쉬기 전 다 먹을 만큼만 도착하며, 매달 새 김치를 골라 먹거나 마음에 든 김치를 편하게 이어 받을 수 있습니다.</p>
+          </li>
+        </ol>
+
+        <div class="promise-strip" aria-label="김치로의 세 가지 약속">
+          <div class="promise">
+            <strong>속까지 100% 국산 증빙</strong>
+            <p>배추는 물론 고춧가루·마늘·젓갈까지 원산지를 투명하게 확인하고 기록한 김치만 소개합니다.</p>
+          </div>
+          <div class="promise">
+            <strong>제조일과 숙성 상태 안내</strong>
+            <p>어느 날 담가 어느 익힘 단계로 도착하는지 미리 알려드려, “이번엔 너무 익었네” 하는 실망을 줄입니다.</p>
+          </div>
+          <div class="promise">
+            <strong>작은 생산자와 식탁의 선순환</strong>
+            <p>정직하게 국산 김치를 담그는 로컬 생산자에게는 안정된 판로를, 우리 집 식탁에는 가치 있는 한 끼를 잇습니다.</p>
+          </div>
+        </div>
+
+        <!-- 4. CLOSING INVITATION -->
+        <div class="closing-cta">
+          <div class="closing-copy">
+            <p class="eyebrow"><span class="rule"></span>OPENING INVITATION</p>
+            <h3>첫 번째 김치 도슨트 초대장을 받아보세요.</h3>
+            <p>지금 사전예약을 남기셔도 결제나 배송은 시작되지 않습니다. 첫 맛보기 팩과 구독 구성이 준비되는 순간, 가장 먼저 소식과 우선 참여 안내를 보내드릴게요.</p>
+          </div>
+          <a class="story-reserve" href="#reserve" data-waitlist-cta data-position="story">김치 구독 사전예약하러 가기 ↑</a>
+        </div>
       </div>
       <div id="story-end" aria-hidden="true"></div>
     </section>
   </main>
+
   <footer>
     <a class="wordmark" href="#top">김치로</a>
     <p class="credit">사진 <a href="https://commons.wikimedia.org/wiki/File:Korean.food-Kimchi-01.jpg">jqn</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
