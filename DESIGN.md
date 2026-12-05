@@ -1,84 +1,79 @@
 ---
 version: alpha
-name: Korean Tosok Direct-Trade Heritage (한국 옛날 토속 직거래 스타일)
-description: 2000년대~2010년대 초반 한국 농수산·김치 생산자 직거래 쇼핑몰(다물도홍어·여수한국김치·오복김치·강경푸른바다·상주골안곶감농원·무안황토식품)과 GTQ 1급 포토샵 합성 배너 문법을 REA·CDP 실측 데이터로 역설계한 김치로(KIMCHIRO) 전용 토속 디자인 시스템.
+name: Korean White-Canvas Tosok Direct-Trade (한국 백지 토속 직거래 스타일 v2)
+description: 다물도홍어·해인사에서 빚은 장맛·야곱이네 흑염소농장·무안황토식품·울릉도몰 등 흰색 바탕 위주의 한국 옛날 토속 직거래 웹사이트 7선을 실측 분석해 정립한 김치로(KIMCHIRO) 전용 화이트 토속 디자인 시스템.
 ---
 
 ## Overview
 
-이 디자인 시스템은 현대적 미니멀 SaaS·매거진 감성을 의도적으로 배제하고, **2000년대~2010년대 초반 한국 산지 직거래 생산자 쇼핑몰**이 지닌 생활 밀착형 신뢰감과 **GTQ 1급 포토샵 합성 배너 감성**(붓글씨 캘리그라피, 외곽선·드롭섀도, 원색 리본·도장 스티커, 고정 폭 2단 프레임, 좌측 고정 메뉴·안내 박스, 게시판형 공지)을 김치로(KIMCHIRO)의 국산 김치 구독 사전예약 랜딩페이지에 현대적 접근성(모바일 반응형·WCAG AA 대비)과 함께 재해석한다.
+이 디자인 시스템은 과한 원색 배경과 장식을 걷어내고, **순백색(`#FFFFFF`) 바탕 위에 먹빛 붓글씨·가는 실선 박스·진남색/황토 포인트·`[N]` 게시판·직접 찍은 현장 사진**을 담백하게 얹는 **한국 백지 토속 직거래 웹사이트** 미학을 구현한다.
 
-### REA + CDP 역설계 근거 (2026-12-05 실측)
+### 7대 기준 레퍼런스 실측 근거 (2026-12-05)
 
-- **원천 리스트:** `/home/sbu/Downloads/옛날 토속 스타일 웹사이트 리스트.html` (31곳 전수 패턴 분석)
-- **REA (`rea@6.7.0` `analyze-web-bundle` + `capture-web-screenshot`) 및 CDP 실측 완료 6곳:**
-  - **다물도홍어** (`hongeoshop.com` · 기준 사례): 좌측 고정 검은 테두리 메뉴 + `[계좌번호]·[상품주문상담]·[고객센터]` 박스 + 붓글씨 헤더 + 시장 사진 위 반투명 검정 띠·연두/주황 강조 문구 + 진남색 섹션 바.
-  - **여수한국김치** (`yeosuhgkimchi.com`): 고채도 초록 헤더 + 붉은 고추장색 메뉴바 + 좌측 즐겨찾기/바로가기 퀵버튼 + 산지 밭 사진 위 반투명 사각 붓글씨 배너.
-  - **오복김치** (`c1544.com` · REA bundle 21.5KB · img 103개): 최상단 검은 공지 띠(노랑 `#FEB800` 강조) + 붉은 붓글씨 로고·금색 낙관 + 우측 고정 퀵메뉴 + 금색 톱니 BEST·녹색 HACCP 원형 스티커.
-  - **강경푸른바다** (`bluebada.co.kr` · REA bundle 65.5KB · img 134개 · **GIF 57개**): `돋움(Dotum) 12px` 본문 + 주황(`#DD4400`) 메뉴바 + 빨강(`#C31313`) 큰 전화번호 + 초록(`#00780E`)·빨강 모서리 리본(`히트상품`·`BEST ITEM`) + 왕관 섹션 바.
-  - **상주골안곶감농원** (`golangam.com` · REA bundle 50.1KB · img 129개): 황토 상단 띠 + 붓글씨 중앙 로고 + 주황(`#EE782B`) 메뉴바 + 현장 사진 위 원형 낙관·흰 그림자 글씨.
-  - **무안황토식품** (`muanyangfa.net` · REA bundle 29.8KB · **table 24개 · img 119개 · GIF 104개**): `굴림 12px` 본문 + 황토 갈색 그라데이션 메뉴바 + 네모 붉은 도장 4칸(`무/료/배/송`) + 좌측 로그인·방송·황토 빗금 상담 박스 + 중앙 `NOTICE & NEWS` 날짜형 게시판 + 사진 위 흰 외곽선(Stroke) GTQ형 가격 배너.
+- **다물도홍어 (`hongeoshop.com`):** 순백색 바탕, 상단 붓글씨 캐치프레이즈(`홍어의 참맛을..`), 좌측 `190px` 둥근 모서리(`4px`) 검은 테두리 메뉴 + 사선 띠 `[계좌번호]·[상품주문상담]` 박스, 현장 사진 하단 반투명 검정 띠(연두·주황 텍스트 강조), 진남색(`#16375E`) 둥근 알약 섹션 바, 흰 바탕 3~4열 직관적 상품 카드.
+- **해인사에서 빚은 장맛 (`haeinsafood.com`):** 최상단 얇은 황토 띠(`#8B633F`, `28px`), 순백색 넓은 여백 중앙 먹붓글씨 로고, 좌측 굵은 고딕 텍스트 메뉴(가는 회색 구분선) + 붉은 전통 문양 낙관 배너, 순백색 위 정사각 실사 사진과 중앙 정렬 제품명·가격, 하단 3단 `고/객/지/원/센/터` 화이트 푸터.
+- **야곱이네 흑염소농장 (`jacobfarm.com`):** 순백색 본문 위 3열 게시판(`공지사항` · `현장 기록` · `묻고 답하기`), 빨간 사각 `[N]` 새글 아이콘과 `12px` 촘촘한 줄 간격.
+- **울릉도몰 (`ulleungdomall.com`):** 순백색 바탕, 좌측 슬레이트 남색(`#4B6C92`) 헤더 + `▸` 점선 카테고리, `▣ 상품상세정보` 텍스트 중심 원산지·특징 해설 시트, `돋움 12px` 정직한 정보 밀도.
+- **무안황토식품 (`muanyangfa.net`):** `굴림 12px` 본문, `NOTICE & NEWS` 날짜 정렬 게시판, 황토·적갈색 `무/료/사/전/예/약` 사각 도장 포인트.
+- *(참고: `ojungju.co.kr`은 서버 403 응답, `yggulbi.cafe24api.com`은 카페24 안내 페이지 반환으로 직접 캡처 불가 — `옛날 토속 스타일 웹사이트 리스트.html` 기록의 백지 게시판·대표 사진·친근한 직거래 톤을 보조 참조함.)*
 
 ## Colors
 
-팔레트는 실측된 6개 토속 사이트의 공통 원색 축(배추밭 초록 · 고춧가루 빨강 · 황토/감 주황 · 마퀴/강조 노랑 · 한지/미색 바탕)을 기반으로 하되, 모든 텍스트·버튼 조합이 WCAG AA(4.5:1 이상) 명도 대비를 만족하도록 정밀 보정했다.
+전체 면적의 **88% 이상을 순백색(`#FFFFFF`)과 극미한 미색(`#FAFAFA`)**으로 유지한다. 색채는 시선을 모아야 하는 딱 세 곳 — **진남색(`#16375E`, 구조·섹션 바·좌측 박스)**, **황토 갈색(`#8B633F`, 상단 얇은 띠·전통 테두리)**, **고춧가루 빨강(`#B81D13`, 사전예약 버튼·`[N]` 아이콘·낙관)** — 에만 절제해 쓴다.
 
 ```yaml
 colors:
-  primary: "#145A2C"
-  primary-bright: "#1D7A3B"
+  canvas-white: "#FFFFFF"
+  surface-subtle: "#F9F9F7"
+  surface-warm: "#FAF7EE"
+  ink-primary: "#222222"
+  ink-secondary: "#555555"
+  ink-muted: "#767676"
+  primary: "#16375E"
+  navy-slate: "#456384"
+  ochre-bar: "#8B633F"
+  forest-trust: "#1B5E32"
   accent-red: "#B81D13"
-  accent-red-dark: "#8A120B"
-  accent-orange: "#C94A08"
-  accent-gold: "#FFD400"
-  accent-ochre: "#8B5A19"
-  surface-page: "#EBE7DA"
-  surface-panel: "#FFFFFF"
-  surface-hanji: "#FAF6E8"
-  surface-notice: "#FFF8DC"
-  ink-primary: "#1B1B1B"
-  ink-secondary: "#4A4842"
-  border-strong: "#7A7465"
-  border-soft: "#CFC9B8"
-  util-dark: "#222222"
-  navy-bar: "#15365C"
-  seal-red: "#A81C1C"
-  white: "#FFFFFF"
+  accent-red-dark: "#8E140C"
+  accent-blue-link: "#0B4DA2"
+  border-hairline: "#DCDCDC"
+  border-box: "#2D3B4E"
+  highlight-lemon: "#D4CC56"
 ```
-
-- **Primary (`#145A2C` 배추밭 짙은 초록):** 상단 메인 헤더·섹션 좌측 굵은 띠·신뢰 인증 배지(`여수한국김치`·`강경푸른바다` 초록 축 계승).
-- **Accent Red (`#B81D13` 고춧가루 빨강):** 핵심 사전예약 CTA 버튼, 강조 숫자(33만 6천 톤), 붉은 낙관 도장, `BEST` 리본(`오복김치`·`강경푸른바다`·`무안황토식품` 빨강 축 계승).
-- **Accent Orange (`#C94A08` 곶감·황토 주황):** 글로벌 메뉴바·도슨트 탭 활성·카테고리 강조(`강경푸른바다 #DD4400`·`상주골안곶감농원 #EE782B` 계승).
-- **Accent Gold (`#FFD400` 개나리 노랑):** 어두운 헤더/배너 위 핵심 문구 강조, 마퀴 공지 띠 바탕, 톱니 스티커 테두리(`오복김치 #FEB800` 계승).
-- **Surface Page (`#EBE7DA`) & Surface Panel (`#FFFFFF` / `#FAF6E8`):** 바깥 여백은 묵직한 한지/황토 회미색으로 깔고, 중앙 고정 폭 컨테이너(`1060px`)는 1px 실선 테두리가 선명한 흰색/한지 패널로 구성한다.
 
 ## Typography
 
-실측 결과 2000년대 토속 쇼핑몰의 본문은 `돋움(Dotum)`/`굴림`/`맑은 고딕` `12px~15px`의 촘촘한 고딕체로 정보 밀도를 높이고, 상단 로고·배너 캐치프레이즈는 `나눔손글씨 붓(Nanum Brush Script)`/`궁서·명조` 계열 붓글씨·해서체로 강렬한 대비를 준다.
+2000년대 한국 백지 직거래 사이트의 정체성은 **본문 `12px~14px` 맑은 고딕/돋움의 정갈한 밀도**와 **상단 먹붓글씨(`Nanum Brush Script`) 1~2줄 포인트**의 대비에서 나온다.
 
 ```yaml
 typography:
-  display-brush:
+  logo-brush:
     fontFamily: "'Nanum Brush Script', 'Gungsuh', 'Noto Serif CJK KR', cursive"
-    fontSize: 52px
+    fontSize: 48px
     fontWeight: 400
-    lineHeight: 1.08
+    lineHeight: 1.05
     letterSpacing: -0.01em
-  headline-serif:
+  slogan-brush:
+    fontFamily: "'Nanum Brush Script', 'Noto Serif CJK KR', cursive"
+    fontSize: 34px
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: -0.01em
+  heading-serif:
     fontFamily: "'Noto Serif CJK KR', 'Batang', serif"
-    fontSize: 26px
+    fontSize: 20px
     fontWeight: 800
-    lineHeight: 1.28
-    letterSpacing: -0.04em
-  section-bar:
-    fontFamily: "'Malgun Gothic', 'Noto Sans CJK KR', 'Dotum', sans-serif"
-    fontSize: 18px
+    lineHeight: 1.32
+    letterSpacing: -0.03em
+  section-title:
+    fontFamily: "'Malgun Gothic', 'Dotum', 'Noto Sans CJK KR', sans-serif"
+    fontSize: 15px
     fontWeight: 800
-    lineHeight: 1.3
+    lineHeight: 1.35
     letterSpacing: -0.02em
   body-md:
-    fontFamily: "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Dotum', sans-serif"
-    fontSize: 14px
+    fontFamily: "'Malgun Gothic', 'Apple SD Gothic Neo', 'Dotum', 'Noto Sans CJK KR', sans-serif"
+    fontSize: 13.5px
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: -0.01em
@@ -88,148 +83,132 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
-  label-bold:
-    fontFamily: "'Malgun Gothic', 'Noto Sans CJK KR', sans-serif"
-    fontSize: 13px
-    fontWeight: 700
-    lineHeight: 1.35
-    letterSpacing: -0.01em
 ```
 
 ## Spacing & Layout
 
-- **고정 폭 중앙 프레임 (`1060px`):** `다물도홍어`·`무안황토식품`·`여수한국김치`의 전형인 중앙 정렬 박스형 프레임(`max-width: 1060px`, 좌우 `1px solid #7A7465` 테두리 + 그림자).
-- **2단 클래식 쇼핑몰 그리드:** 데스크톱 기준 **좌측 고정 사이드바(`224px` — 메뉴 목록 · 김치로 안내 박스 · 깍두기 반장 배너 · 사전예약 현황 카운터)** + **우측 메인 콘텐츠 영역(`1fr`)** 구조. 모바일(`<= 860px`)에서는 사전예약과 메인 배너가 최상단에 오도록 자연스럽게 1단 스택.
-- **시각적 밀도:** 현대식 과도한 여백(`8rem` 빈 공간) 대신, `12px~20px`의 단단하고 꽉 찬 박스 구획과 `1px solid` / `1px dotted` / `3px double` 경계선으로 "직접 운영자가 정성껏 채운 직거래 홈페이지" 인상을 구현한다.
+- **순백색 풀-캔버스 + 중앙 `1020px` 정렬:** 바깥 여백도 동일한 `#FFFFFF`로 열어 `해인사통`·`다물도홍어`처럼 답답함 없이 깔끔하고 단정한 백지 직거래 느낌을 만든다.
+- **2단 클래식 구조 (`196px` 좌측 사이드바 + `1fr` 우측 본문, `gap: 28px`):** 좌측은 `다물도홍어`·`해인사통`처럼 얇은 테두리 메뉴와 `[사전예약 안내]` 박스, 우측은 붓글씨 캐치프레이즈 → 현장 사진 히어로 배너 → 사전예약 표 → 진남색 알약 바 + 3열 도슨트 갤러리 → 상세 해설 시트 → 3열 `[N]` 게시판.
 
 ```yaml
 spacing:
   xs: 4px
   sm: 8px
   md: 14px
-  lg: 20px
-  xl: 28px
-  sidebar-width: 224px
-  container-max: 1060px
+  lg: 22px
+  xl: 32px
+  sidebar-width: 196px
+  container-max: 1020px
 ```
 
 ```yaml
 rounded:
   none: 0px
   xs: 2px
-  sm: 4px
+  sm: 5px
   pill: 999px
 ```
-
-## Motion
-
-옛 토속 사이트의 움직임은 화려한 패럴랙스나 스프링이 아니라, **상단 한 줄 마퀴(Marquee) 공지 띠 (`28000ms linear infinite`)**와 즉각적인 호버 반전(`120ms linear`)으로 절제한다. `prefers-reduced-motion: reduce`에서는 마퀴를 정지한다.
 
 ## Components
 
 ```yaml
 components:
-  util-bar:
-    backgroundColor: "{colors.util-dark}"
-    textColor: "{colors.white}"
+  top-ochre-strip:
+    backgroundColor: "{colors.ochre-bar}"
+    textColor: "{colors.canvas-white}"
     typography: "{typography.body-sm}"
-    padding: 6px
-  gnb-menu-bar:
-    backgroundColor: "{colors.accent-orange}"
-    textColor: "{colors.white}"
-    typography: "{typography.label-bold}"
     rounded: "{rounded.none}"
+    padding: 6px
+  page-canvas:
+    backgroundColor: "{colors.canvas-white}"
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.body-md}"
+    padding: 20px
+  sidebar-menu-box:
+    backgroundColor: "{colors.canvas-white}"
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
     padding: 12px
+  sidebar-info-box:
+    backgroundColor: "{colors.surface-subtle}"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.sm}"
+    padding: 12px
+  navy-pill-header:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.canvas-white}"
+    typography: "{typography.section-title}"
+    rounded: "{rounded.pill}"
+    padding: 8px
+  slate-bar-header:
+    backgroundColor: "{colors.navy-slate}"
+    textColor: "{colors.canvas-white}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.none}"
+    padding: 7px
   button-primary:
     backgroundColor: "{colors.accent-red}"
-    textColor: "{colors.white}"
-    typography: "{typography.section-bar}"
+    textColor: "{colors.canvas-white}"
+    typography: "{typography.section-title}"
     rounded: "{rounded.xs}"
-    padding: 14px
+    padding: 12px
   button-primary-hover:
     backgroundColor: "{colors.accent-red-dark}"
-    textColor: "{colors.white}"
-  section-header-bar:
-    backgroundColor: "{colors.surface-hanji}"
-    textColor: "{colors.ink-primary}"
-    typography: "{typography.section-bar}"
-    rounded: "{rounded.none}"
-    padding: 10px
-  sidebar-box:
-    backgroundColor: "{colors.surface-panel}"
-    textColor: "{colors.ink-primary}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.none}"
-    padding: 12px
+    textColor: "{colors.canvas-white}"
   badge-origin:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.forest-trust}"
+    textColor: "{colors.canvas-white}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.xs}"
-    padding: 4px
-  badge-best:
+    padding: 3px
+  badge-new:
     backgroundColor: "{colors.accent-red}"
-    textColor: "{colors.white}"
+    textColor: "{colors.canvas-white}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.xs}"
-    padding: 4px
-  marquee-strip:
-    backgroundColor: "{colors.accent-gold}"
-    textColor: "{colors.ink-primary}"
-    typography: "{typography.label-bold}"
-    padding: 6px
-  input-field:
-    backgroundColor: "{colors.surface-panel}"
+    padding: 2px
+  docent-sheet:
+    backgroundColor: "{colors.surface-warm}"
     textColor: "{colors.ink-primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.xs}"
-    padding: 10px
-  page-canvas:
-    backgroundColor: "{colors.surface-page}"
-    textColor: "{colors.ink-secondary}"
     padding: 16px
-  notice-board:
-    backgroundColor: "{colors.surface-notice}"
+  table-header-cell:
+    backgroundColor: "{colors.surface-subtle}"
     textColor: "{colors.ink-primary}"
     typography: "{typography.body-sm}"
-    rounded: "{rounded.none}"
-    padding: 12px
-  navy-section-pill:
-    backgroundColor: "{colors.navy-bar}"
-    textColor: "{colors.white}"
-    typography: "{typography.label-bold}"
-    rounded: "{rounded.pill}"
-    padding: 8px
-  ochre-banner:
-    backgroundColor: "{colors.accent-ochre}"
-    textColor: "{colors.white}"
-    typography: "{typography.label-bold}"
-    rounded: "{rounded.none}"
-    padding: 10px
-  seal-stamp:
-    backgroundColor: "{colors.seal-red}"
-    textColor: "{colors.white}"
+    padding: 9px
+  link-accent:
+    backgroundColor: "{colors.canvas-white}"
+    textColor: "{colors.accent-blue-link}"
     typography: "{typography.body-sm}"
-    rounded: "{rounded.xs}"
+  muted-caption:
+    backgroundColor: "{colors.canvas-white}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-sm}"
+  border-accent-tag:
+    backgroundColor: "{colors.highlight-lemon}"
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.body-sm}"
+    padding: 2px
+  box-frame:
+    backgroundColor: "{colors.border-box}"
+    textColor: "{colors.canvas-white}"
+    typography: "{typography.body-sm}"
     padding: 4px
+  hairline-chip:
+    backgroundColor: "{colors.border-hairline}"
+    textColor: "{colors.ink-primary}"
+    typography: "{typography.body-sm}"
+    padding: 3px
 ```
-
-### GTQ 1급 포토샵 이미지 합성 규칙
-
-1. **히어로 합성 배너 (`banner_hero_gtq.webp`):** 시골 한옥 마당 김장 실사 사진 위에 좌측/하단 반투명 암갈색 그라데이션 + 외곽선(흰색/짙은 갈색 Stroke) + 드롭섀도 붓글씨 메인 카피 + 노란색 강조 띠 + 우상단 붉은 톱니 스탬프(`속까지 100% 국산인증`) + 전통 붉은 낙관(`김치로`).
-2. **김치 도슨트 상품 썸네일 (`card_*_gtq.webp`):** 고채도 김치 클로즈업 사진 위에 좌상단 사선/수직 원색 리본(`전남 해남 직송` / `중부식 맑은맛` / `여수 돌산 별미`), 우상단 원형 엠보스 도장(`산지확인`), 하단 반투명 검정 띠 + 흰 외곽선 요약 캡션을 합성한다.
-3. **깍두기 반장 홍보 배너 (`banner_banjang_gtq.webp`):** 깍두기 반장 일러스트에 한지·전통 창살 프레임과 황토 빗금 테두리, 베벨 버튼(`현장 인터뷰 보러가기`)을 조합한다.
-
-## Voice & Content Strategy
-
-- **말투:** 차가운 스타트업 피치톤 금지. 산지에서 직접 발로 뛰는 운영자가 손님에게 정성껏 설명하듯 **친근하면서도 근거가 분명한 구어체·안내문 톤**을 사용한다.
-- **신뢰 장치:** 공포 조장 대신 `배추·고춧가루·마늘·젓갈` 원산지 표와 `김치 도슨트` 해설(기원·이유·맛 4축·숙성 4단)을 게시판·표 형태로 한눈에 공개한다.
-- **버튼 라벨:** 결과와 무료 성격을 명확히 적는다 (예: `무료 김치 구독 사전예약 접수하기`).
 
 ## Do's and Don'ts
 
-- **Do:** 직각(`0px~4px`) 박스, 선명한 `1px~2px` 실선·점선 테두리, 상단 유틸리티 바(`★ 즐겨찾기 추가`), 노란 마퀴 공지 띠, 좌측 고정 안내 박스, GTQ 1급 스타일 합성 배너와 붉은 낙관을 일관되게 적용한다.
-- **Do:** 실제 사전예약 폼(`#reservation-form`)과 FormSubmit·PostHog 측정 이벤트(`landing_view`, `waitlist_click`, `waitlist_submitted`, `story_end_view`, `docent_card_view`)는 100% 작동하도록 유지한다.
-- **Do:** 모든 텍스트·버튼 조합에서 WCAG AA(4.5:1 이상) 명도 대비를 지키고, 모바일(`390px`)에서도 가로 스크롤 없이 바로 사전예약할 수 있게 반응형으로 접는다.
-- **Don't:** 현대식 둥근 카드(`border-radius: 20px`), 과도한 블러 글래스모피즘, 연한 회색 미니멀리즘, 거대한 빈 여백을 섞어 토속 정체성을 희석하지 않는다.
-- **Don't:** 실제 존재하지 않는 가짜 전화번호·가짜 계좌번호·가짜 사업자번호를 넣지 않는다 (실제 연락처 `thquddnr123@gmail.com` 및 사전예약 안내만 정직하게 표기한다).
+- **Do:** 페이지 전체 배경을 순백색(`#FFFFFF`)으로 유지하고, `다물도홍어`식 좌측 얇은 테두리 박스·진남색 알약 바, `해인사통`식 먹붓글씨 로고·상단 얇은 황토 띠·백지 푸터, `야곱이네`식 빨간 `[N]` 3열 게시판, `울릉도몰`식 `▣ 상세정보` 해설 구조를 조합한다.
+- **Do:** 사진 위 합성은 과한 네온 원색 스티커를 남발하지 않고, `다물도홍어`처럼 사진 하단 한 줄 반투명 검정 띠 + 담백한 원산지·낙관 배지로 현장감을 살린다.
+- **Do:** `#reservation-form`, FormSubmit, PostHog 이벤트, WCAG AA 대비, 모바일 반응형을 100% 유지한다.
+- **Don't:** 페이지 전체를 어두운 베이지·노란 마퀴·주황 바 등 원색 면으로 뒤덮어 백지의 단정함을 해치지 않는다.
+- **Don't:** 존재하지 않는 전화번호·계좌번호·사업자번호를 꾸며 넣지 않는다.
