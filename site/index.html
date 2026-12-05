@@ -4,448 +4,315 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="깍두기 반장이 찾아낸 집안의 손맛과 100% 국산 김치를 기원·산지·맛의 김치 도슨트 카드와 함께 정기적으로 보내드리는 김치로 구독. 무료 사전예약하세요.">
-  <title>김치로 | 100% 국산 김치 구독 사전예약</title>
+  <meta name="description" content="깍두기 반장이 찾아낸 집안 대대로 내려오는 손맛과 100% 국산 김치 정기구독 김치로. 무료 사전예약 접수 중.">
+  <title>국산김치 김치로 | 집안 손맛 정기구독 사전예약</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=white-tosok-1">
-  <script src="./config.js?v=white-tosok-1" defer></script>
-  <script src="./app.js?v=white-tosok-1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=ojungju-1">
+  <script src="./config.js?v=ojungju-1" defer></script>
+  <script src="./app.js?v=ojungju-1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#reservation-form">사전예약 양식으로 건너뛰기</a>
 
-  <!-- 1. 최상단 얇은 황토 안내 띠 (해인사통 오마주) -->
-  <div class="top-ochre-strip">
-    무료 사전예약 접수 중 &nbsp;/&nbsp; 배추·고춧가루·마늘·젓갈 100% 국산 원재료 확인 · 첫 맛보기 팩 우선 안내
-  </div>
+  <div class="oj-wrap">
+    <!-- 1. 소백산 오정주식 포토샵 페더링 상단 헤더 -->
+    <header class="oj-header">
+      <img
+        src="./assets/ojungju_header_feathered.webp"
+        alt="국산김치 김치로 — 전국 집안 전통 손맛 정기구독. 배추·고춧가루·마늘·젓갈까지 산지 확인된 100% 국산 재료로 위생 기준 제조사에서 그대로 담아 집으로 보내드리는 국산김치 구독"
+        width="900"
+        height="235"
+        fetchpriority="high"
+      >
+    </header>
 
-  <div class="page-wrap">
-    <!-- 2. 순백색 상단 우측 소형 유틸리티 링크 (다물도홍어 · 해인사통 오마주) -->
-    <div class="top-util" role="navigation" aria-label="상단 빠른 메뉴">
-      <button type="button" class="util-btn" id="bookmark-btn">★ 즐겨찾기 추가</button>
-      <span class="sep">|</span>
-      <a href="#top">홈으로</a>
-      <span class="sep">|</span>
+    <!-- 2. 얇은 갈색 ::Home 클래식 네비게이션 띠 (오정주 정확 오마주) -->
+    <nav class="oj-nav" aria-label="주 메뉴">
+      <a href="#top" class="home-link">::Home</a>
       <a href="#reserve" data-waitlist-cta data-position="header">무료 사전예약</a>
-      <span class="sep">|</span>
-      <a href="#docent">김치 도슨트</a>
-      <span class="sep">|</span>
-      <a href="#why">현장 공지</a>
-      <span class="sep">|</span>
-      <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의">예약문의·취소</a>
-    </div>
+      <a href="#docent">집안·장인 김치</a>
+      <a href="#banjang">깍두기 반장이란?</a>
+      <a href="#why">왜 김치로인가</a>
+      <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의">문의·취소</a>
+    </nav>
 
-    <!-- 3. 클래식 2단 백지 쇼핑몰 레이아웃 (다물도홍어 · 해인사통 · 울릉도몰) -->
-    <div class="white-layout">
+    <!-- 3. 클래식 2단 거친 HTML 본문 (좌측 168px 사이드바 + 우측 본문) -->
+    <div class="oj-body">
 
-      <!-- 우측 메인 영역 (HTML 선배치 → 모바일에서 히어로+사전예약 즉시 노출) -->
-      <main class="main-col">
+      <!-- 우측 본문 (모바일에서 먼저 노출되도록 HTML 선배치) -->
+      <main class="oj-main">
 
-        <!-- 3-1. 순백색 위 붓글씨 캐치프레이즈 + 우측 공지 태그 (다물도홍어 정확 오마주) -->
-        <header class="slogan-header">
-          <div class="slogan-left">
-            <p class="slogan-brush">진짜 국산 김치의 참맛을..</p>
-            <p class="slogan-sub">김치로에서 집집마다 내려오는 손맛을 정기구독으로 만나보세요!</p>
+        <!-- 3-1. 상단 2분할: 좌측 무료 사전예약 표 + 우측 페더링 김장 사진 (오정주 상단 구조!) -->
+        <section class="top-split" id="reserve" aria-labelledby="hero-title">
+          <div class="reserve-col">
+            <div class="oj-sec-head">
+              <span class="bul">◆</span>
+              <h1 id="hero-title">김치 구독 사전예약</h1>
+              <span class="sub-tag">무료 · 결제없음</span>
+            </div>
+
+            <p class="batang-intro">
+              가격과 주기를 정하기 전, <strong>집집마다 내려오는 국산 김치 구독</strong>을 기다리는 분을 찾고 있습니다. 연락처 한 가지만 남기시면 첫 맛보기 팩 소식을 먼저 전해드립니다.
+            </p>
+
+            <form id="reservation-form" method="post" action="https://formsubmit.co/thquddnr123@gmail.com" aria-labelledby="hero-title">
+              <input type="hidden" name="_subject" value="[김치로] 구독 사전예약">
+              <input type="hidden" name="_url" value="https://cybecho.github.io/kimchiro/">
+              <input class="bot-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <table class="raw-form-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">안내방법</th>
+                    <td>
+                      <fieldset class="method">
+                        <legend class="sr-only">안내받을 방법</legend>
+                        <div class="method-choices">
+                          <label><input type="radio" name="method" value="email" checked> 이메일</label>
+                          <label><input type="radio" name="method" value="phone"> 휴대전화</label>
+                        </div>
+                      </fieldset>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><label id="contact-label" for="contact">이메일 주소</label></th>
+                    <td>
+                      <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">동의</th>
+                    <td>
+                      <label class="consent">
+                        <input id="consent" name="consent" type="checkbox" value="yes" required>
+                        <span>사전예약·출시 안내를 위한 연락처 수집·이용 동의 <b>(필수)</b></span>
+                      </label>
+                      <details class="privacy">
+                        <summary>보관 및 삭제 안내</summary>
+                        <p>입력한 연락처는 FormSubmit을 통해 김치로 운영자 Gmail로 전달되며, 첫 구독 안내 완료 또는 취소 요청 시 삭제합니다(FormSubmit 최대 30일 보관). <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20취소">삭제요청</a></p>
+                      </details>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="submit-row">
+                <button id="submit-reservation" class="button primary" type="submit">★ 무료 사전예약 접수하기</button>
+              </div>
+              <p id="form-status" role="status" aria-live="polite"></p>
+              <p class="tiny-note">※ 무료 예약이며 결제·정기배송은 시작되지 않습니다.</p>
+              <noscript><p>자바스크립트를 끈 경우 <a href="mailto:thquddnr123@gmail.com?subject=김치로%20구독%20사전예약">이메일로 사전예약</a>해 주세요.</p></noscript>
+            </form>
           </div>
-          <div class="slogan-notice">
-            <span class="mini-dark-tag">공지사항</span>
-            <p>가격·주기 확정 전 무료 사전예약 접수 중입니다. (결제·자동배송 없음)</p>
+
+          <div class="side-photo-col" aria-hidden="true">
+            <img src="./assets/ojungju_side_kimchi.webp" alt="" width="320" height="280">
           </div>
-        </header>
+        </section>
 
-        <!-- 3-2. 다물도홍어식 현장 사진 히어로 배너 (하단 반투명 검정 띠 + 원형 김치 접시) -->
-        <div class="hero-banner">
-          <img
-            src="./assets/banner_hero_gtq.webp"
-            alt="시골 한옥 마당 김장 모습과 '집안 대대로 내려오는 손맛! 산지 확인된 100% 국산 원재료만 엄선하여 위생 제조사에서 레시피 그대로 담아 보내드립니다.' 안내 배너"
-            width="960"
-            height="380"
-            fetchpriority="high"
-          >
-        </div>
-
-        <!-- 3-3. 무료 사전예약 신청 박스 (순백색 표 스타일 · 기존 FormSubmit/PostHog 100% 유지) -->
-        <section class="reserve-section" id="reserve" aria-labelledby="hero-title">
-          <div class="reserve-titlebar">
-            <h1 id="hero-title">김치 구독 사전예약</h1>
-            <span class="rt-note">무료 신청 · 결제 정보/배송지 입력 없음 · 첫 오픈 소식 우선 안내</span>
+        <!-- 3-2. 집안·장인 페르소나 김치 소개 (간결화 + 페르소나 극대화!) -->
+        <section class="oj-section" id="docent" aria-labelledby="docent-title">
+          <div class="oj-sec-head">
+            <span class="bul">◆</span>
+            <h2 id="docent-title">집안 · 장인 김치 소개 <span class="h2-sub">(김치 도슨트)</span></h2>
+            <span class="more-tag">사진을 누르면 누구의 김치인지 보입니다</span>
           </div>
 
-          <form id="reservation-form" method="post" action="https://formsubmit.co/thquddnr123@gmail.com" aria-labelledby="hero-title">
-            <input type="hidden" name="_subject" value="[김치로] 구독 사전예약">
-            <input type="hidden" name="_url" value="https://cybecho.github.io/kimchiro/">
-            <input class="bot-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="persona-thumbs" role="tablist" aria-label="집안·장인 김치 3선">
+            <button type="button" class="p-thumb is-active" role="tab" aria-selected="true" aria-controls="panel-haenam" id="tab-haenam" data-docent-tab="haenam">
+              <img src="./assets/card_haenam_gtq.webp" alt="해남 윤씨 종가 3대손 며느리 집 김치" width="480" height="340">
+              <strong>해남 윤씨 종가 3대손 며느리 집</strong>
+              <span>3년 삭힌 멸치젓 포기김치</span>
+            </button>
 
-            <table class="clean-form-table">
+            <button type="button" class="p-thumb" role="tab" aria-selected="false" aria-controls="panel-jungbu" id="tab-jungbu" data-docent-tab="jungbu">
+              <img src="./assets/card_jungbu_gtq.webp" alt="종로 38년 노포 국밥집 할머니 비밀 김치" width="480" height="340">
+              <strong>종로 38년 노포 국밥집 할머니</strong>
+              <span>설탕 0% 배·무채 맑은 김치</span>
+            </button>
+
+            <button type="button" class="p-thumb" role="tab" aria-selected="false" aria-controls="panel-yeosu" id="tab-yeosu" data-docent-tab="yeosu">
+              <img src="./assets/card_yeosu_gtq.webp" alt="여수 돌산 앞바다 40년 장인 갓김치" width="480" height="340">
+              <strong>여수 돌산 앞바다 40년 장인</strong>
+              <span>황토밭 알싸한 돌산 갓김치</span>
+            </button>
+          </div>
+
+          <!-- 간결한 도슨트 기록표 1 -->
+          <div class="docent-card is-active" role="tabpanel" id="panel-haenam" aria-labelledby="tab-haenam" data-docent-panel="haenam">
+            <div class="dc-head">
+              <strong>《해남 윤씨 종가 3대손 며느리 집 김치》</strong>
+              <span>전남 해남 · 남도 종갓집 손맛</span>
+            </div>
+            <table class="dc-table">
               <tbody>
                 <tr>
-                  <th scope="row">안내받을 방법</th>
-                  <td>
-                    <fieldset class="method">
-                      <legend class="sr-only">안내받을 방법</legend>
-                      <div class="method-choices">
-                        <label><input type="radio" name="method" value="email" checked><span>이메일로 받기</span></label>
-                        <label><input type="radio" name="method" value="phone"><span>휴대전화로 받기</span></label>
-                      </div>
-                    </fieldset>
-                  </td>
+                  <th>누구의 김치인가</th>
+                  <td>겨울 해풍 맞은 해남 배추에 직접 3년 삭힌 멸치·황석어젓과 찹쌀풀을 넉넉히 올리는 남도 종갓집 3대 레시피. 공장 김치가 덜어낸 <b>남도 젓갈의 본래 결</b>을 그대로 지켰습니다.</td>
                 </tr>
                 <tr>
-                  <th scope="row"><label class="contact-label" id="contact-label" for="contact">이메일 주소</label></th>
-                  <td>
-                    <div class="input-row">
-                      <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required>
-                      <button id="submit-reservation" class="button primary" type="submit">무료 사전예약 신청</button>
-                    </div>
-                  </td>
+                  <th>100% 국산 산지</th>
+                  <td>배추(전남 해남) · 고춧가루(경북 영양 태양초) · 마늘/쪽파(국산) · 젓갈(남해안 자가숙성)</td>
                 </tr>
                 <tr>
-                  <th scope="row">개인정보 동의</th>
-                  <td>
-                    <label class="consent">
-                      <input id="consent" name="consent" type="checkbox" value="yes" required>
-                      <span>김치로가 사전예약과 출시 안내를 위해 연락처를 수집·이용하는 데 동의합니다. <strong>(필수)</strong></span>
-                    </label>
-                    <details class="privacy">
-                      <summary>연락처 보관 및 삭제 안내 보기</summary>
-                      <p>입력한 연락처는 FormSubmit을 통해 김치로 운영자의 Gmail로 전달됩니다. 운영자는 첫 구독 안내가 끝나거나 예약 취소를 요청하면 연락처를 삭제합니다. FormSubmit은 제출 기록을 30일간 보관합니다. <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20취소">삭제 요청하기</a></p>
-                    </details>
-                    <p id="form-status" role="status" aria-live="polite"></p>
-                    <p class="fine-print">※ 가격과 주기를 정하기 전 수요 확인용 무료 예약이며, 결제와 정기배송은 시작되지 않습니다.</p>
-                    <noscript><p>자바스크립트를 끈 경우 <a href="mailto:thquddnr123@gmail.com?subject=김치로%20구독%20사전예약">이메일로 사전예약</a>해 주세요.</p></noscript>
-                  </td>
+                  <th>맛 · 숙성 결</th>
+                  <td>맵기 <b>3/5</b> · 단맛 <b>1.5/5</b> · 젓갈 <b>4.5/5</b> · 산미 <b>2/5</b> &nbsp;|&nbsp; 출고: <span class="now-pill">갓 담근 상태</span></td>
+                </tr>
+                <tr>
+                  <th>어울리는 한 끼</th>
+                  <td>갓 지은 흰쌀밥에 길게 찢어 올리거나 삼겹 수육·군고구마와 곁들이면 가장 빛납니다.</td>
                 </tr>
               </tbody>
             </table>
-          </form>
+          </div>
+
+          <!-- 간결한 도슨트 기록표 2 -->
+          <div class="docent-card" role="tabpanel" id="panel-jungbu" aria-labelledby="tab-jungbu" data-docent-panel="jungbu" hidden>
+            <div class="dc-head">
+              <strong>《종로 38년 노포 국밥집 할머니 비밀 김치》</strong>
+              <span>서울 중부식 · 온 가족 순한 맛</span>
+            </div>
+            <table class="dc-table">
+              <tbody>
+                <tr>
+                  <th>누구의 김치인가</th>
+                  <td>설탕 한 톨 없이 광천 추젓과 황태 육수, 배·무채의 자연 단맛으로 38년째 국밥 손님들 입맛을 잡아온 노포 할머니의 비법. <b>아이와 함께 먹어도 자극 없는 집김치의 기준점</b>입니다.</td>
+                </tr>
+                <tr>
+                  <th>100% 국산 산지</th>
+                  <td>배추(강원 고랭지·괴산) · 고춧가루(충북 음성) · 배/무채(국산) · 새우젓(충남 광천 추젓)</td>
+                </tr>
+                <tr>
+                  <th>맛 · 숙성 결</th>
+                  <td>맵기 <b>2/5</b> · 단맛 <b>2.5/5</b> · 젓갈 <b>2/5</b> · 산미 <b>1.5/5</b> &nbsp;|&nbsp; 출고: <span class="now-pill">살짝 익은 상태</span></td>
+                </tr>
+                <tr>
+                  <th>어울리는 한 끼</th>
+                  <td>아이 반찬, 맑은 소고기뭇국, 잔치국수와 가장 자연스럽게 어울립니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 간결한 도슨트 기록표 3 -->
+          <div class="docent-card" role="tabpanel" id="panel-yeosu" aria-labelledby="tab-yeosu" data-docent-panel="yeosu" hidden>
+            <div class="dc-head">
+              <strong>《여수 돌산 앞바다 40년 장인 갓김치》</strong>
+              <span>전남 여수 돌산 · 제철 별미</span>
+            </div>
+            <table class="dc-table">
+              <tbody>
+                <tr>
+                  <th>누구의 김치인가</th>
+                  <td>여수 돌산도 붉은 황토밭과 바닷바람이 키운 청갓만 고집하는 40년 김장 장인의 제철 별미. 배추김치가 물릴 무렵 <b>코끝을 스치는 알싸한 향</b>으로 식탁의 리듬을 바꿔줍니다.</td>
+                </tr>
+                <tr>
+                  <th>100% 국산 산지</th>
+                  <td>청갓(전남 여수 돌산) · 고춧가루(전남 해남) · 마늘/생강/통깨(국산) · 멸치액젓(여수 국산)</td>
+                </tr>
+                <tr>
+                  <th>맛 · 숙성 결</th>
+                  <td>맵기 <b>3.5/5</b> · 단맛 <b>1/5</b> · 젓갈 <b>4/5</b> · 산미 <b>2.5/5</b> &nbsp;|&nbsp; 출고: <span class="now-pill">잘 익은 상태</span></td>
+                </tr>
+                <tr>
+                  <th>어울리는 한 끼</th>
+                  <td>삼겹살 구이, 짜장라면, 뜨끈한 감자수제비 옆에 한 젓가락이면 식탁이 달라집니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="tiny-note">※ 위 3종은 김치로가 구상 중인 집안·장인 큐레이션 페르소나 예시이며, 실제 첫 구독 라인업은 사전예약자분들께 가장 먼저 공개합니다.</p>
         </section>
 
-        <!-- 3-4. 진남색 둥근 알약 바 + 백지 위 3열 김치 도슨트 갤러리 (다물도홍어 × 해인사통) -->
-        <section class="sec-block" id="docent" aria-labelledby="docent-title">
-          <div class="navy-pill-bar" id="docent-title">
-            <strong>김치 도슨트 3선</strong>
-            <span>김치로 홈페이지에 방문해 주셔서 감사합니다 · 카드를 눌러 기원과 맛을 확인하세요</span>
-          </div>
-
-          <div class="gallery-grid" role="tablist" aria-label="김치 도슨트 예시 선택">
-            <button type="button" class="photo-card is-active" role="tab" aria-selected="true" aria-controls="panel-haenam" id="tab-haenam" data-docent-tab="haenam">
-              <div class="photo-frame">
-                <img src="./assets/card_haenam_gtq.webp" alt="전남 해남 해풍 배추 3대 멸치젓 포기김치" width="600" height="450">
+        <!-- 3-3. 하단 2열 거친 미니게시판 (오정주 멀티게시판 / Fragmentary thoughts 정확 오마주!) -->
+        <section class="mini-boards" id="story" aria-label="깍두기 반장 취재기 및 김치로 소개">
+          <div class="mb-box" id="banjang">
+            <div class="mb-title">■ 깍두기 반장이 찾아간다 ■</div>
+            <div class="mb-banjang">
+              <img src="./assets/kakdugi_banjang.webp" alt="깍두기 반장 캐릭터" width="94" height="94">
+              <div class="mb-copy">
+                <p><i class="ico-n">N</i> <b>인스타그램 ‘김치로’ 현장 취재</b></p>
+                <p>김치에 진심인 ‘깍두기 반장’이 전국 집집마다의 숨은 레시피와 김장 현장을 직접 인터뷰합니다. 선별한 레시피는 <b>배추·고춧가루·마늘·젓갈 모두 국산</b>으로 위생 제조사에서 그대로 담아, 작은 <b>맛보기 팩</b>부터 우리 집 속도에 맞춰 정기배송합니다.</p>
               </div>
-              <div class="photo-meta">
-                <strong class="pm-name">해남 해풍배추 포기김치</strong>
-                <span class="pm-desc">전남 해남 · 남도 멸치젓 깊은 맛</span>
-                <span class="pm-price">도슨트 해설 보기 ▾</span>
-              </div>
-            </button>
-
-            <button type="button" class="photo-card" role="tab" aria-selected="false" aria-controls="panel-jungbu" id="tab-jungbu" data-docent-tab="jungbu">
-              <div class="photo-frame">
-                <img src="./assets/card_jungbu_gtq.webp" alt="서울·경기 중부식 배·무채 맑은 배추김치" width="600" height="450">
-              </div>
-              <div class="photo-meta">
-                <strong class="pm-name">중부식 맑은 배추김치</strong>
-                <span class="pm-desc">서울·경기 · 배와 무채의 순한 맛</span>
-                <span class="pm-price">도슨트 해설 보기 ▾</span>
-              </div>
-            </button>
-
-            <button type="button" class="photo-card" role="tab" aria-selected="false" aria-controls="panel-yeosu" id="tab-yeosu" data-docent-tab="yeosu">
-              <div class="photo-frame">
-                <img src="./assets/card_yeosu_gtq.webp" alt="전남 여수 돌산 알싸한 갓김치" width="600" height="450">
-              </div>
-              <div class="photo-meta">
-                <strong class="pm-name">여수 돌산 알싸한 갓김치</strong>
-                <span class="pm-desc">전남 여수 · 바닷바람 제철 별미</span>
-                <span class="pm-price">도슨트 해설 보기 ▾</span>
-              </div>
-            </button>
-          </div>
-
-          <!-- 울릉도몰식 ▣ 김치 도슨트 상세정보 해설판 (1: 해남) -->
-          <div class="detail-sheet is-active" role="tabpanel" id="panel-haenam" aria-labelledby="tab-haenam" data-docent-panel="haenam">
-            <div class="detail-bar">
-              <span>▣ 김치 도슨트 상세해설 · NO.01</span>
-              <span class="db-origin">원산지 : 전남 해남 / 경북 영양 / 남해안 (100% 국산)</span>
-            </div>
-            <div class="detail-body">
-              <div class="detail-prose">
-                <h3>전남 해남 《해풍 배추 · 3대 멸치젓 포기김치》</h3>
-                <p class="dp-lead"><strong>* 이 김치의 기원 *</strong><br>
-                한반도 끝자락 해남은 겨울에도 땅이 쉬이 얼지 않는 온화한 해풍 덕분에 배추 속이 노랗고 단단하며 당도가 높습니다. 기온이 따뜻한 남도에서는 김치가 빨리 쉬는 것을 막고 감칠맛을 오래 지키기 위해, 맑은 새우젓 대신 <strong>직접 삭힌 멸치젓·황석어젓과 찹쌀풀</strong>을 넉넉히 쓰는 전통이 자리 잡았습니다.</p>
-                <p class="dp-lead"><strong>* 왜 이 김치가 흥미롭고 유의미한가 *</strong><br>
-                대형 공장의 표준화 레시피는 호불호를 줄이려 젓갈의 개성을 덜어내고 단맛을 올리곤 합니다. 이 김치는 <strong>남도의 바다와 시간이 빚은 본래의 결</strong>을 그대로 살렸습니다. 갓 담갔을 땐 진하고 고소한 밥도둑으로, 열흘쯤 익히면 국물까지 시원한 묵은지로 두 번의 표정을 보여줍니다.</p>
-                <table class="origin-mini-table">
-                  <tbody>
-                    <tr><th>배추</th><td>전남 해남 해풍배추 100%</td><th>고춧가루</th><td>경북 영양 태양초 100%</td></tr>
-                    <tr><th>마늘·파</th><td>국산 햇마늘·쪽파</td><th>젓갈</th><td>남해안 멸치·황석어 숙성젓</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <aside class="docent-spec">
-                <div class="ds-head">김치 도슨트 맛·숙성 안내</div>
-                <div class="taste-meters">
-                  <div class="meter"><span>맵기</span><div class="bar"><i style="width:60%"></i></div><b>3 / 5</b></div>
-                  <div class="meter"><span>단맛</span><div class="bar"><i style="width:30%"></i></div><b>1.5 / 5</b></div>
-                  <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:90%"></i></div><b>4.5 / 5</b></div>
-                  <div class="meter"><span>산미</span><div class="bar"><i style="width:40%"></i></div><b>2 / 5</b></div>
-                </div>
-                <div class="ferment-row">
-                  <span class="fr-lbl">출고 숙성</span>
-                  <ol class="ferment-steps">
-                    <li class="is-now">갓 담근</li><li>살짝 익은</li><li>잘 익은</li><li>푹 익은</li>
-                  </ol>
-                </div>
-                <dl class="ds-dl">
-                  <div><dt>계절 선정</dt><dd>겨울 해풍 배추의 단맛이 가장 깊어지는 12월의 첫 상자</dd></div>
-                  <div><dt>어울리는 끼니</dt><dd>갓 지은 흰쌀밥, 삼겹 수육, 뜨끈한 군고구마</dd></div>
-                  <div><dt>보관 팁</dt><dd>도착 3일 뒤부터 젓갈 향이 배추 속으로 부드럽게 스며듭니다.</dd></div>
-                </dl>
-              </aside>
             </div>
           </div>
 
-          <!-- 2: 중부 -->
-          <div class="detail-sheet" role="tabpanel" id="panel-jungbu" aria-labelledby="tab-jungbu" data-docent-panel="jungbu" hidden>
-            <div class="detail-bar">
-              <span>▣ 김치 도슨트 상세해설 · NO.02</span>
-              <span class="db-origin">원산지 : 강원·충북 괴산 / 충북 음성 / 충남 광천 (100% 국산)</span>
-            </div>
-            <div class="detail-body">
-              <div class="detail-prose">
-                <h3>서울·경기 중부식 《배·무채 맑은 배추김치》</h3>
-                <p class="dp-lead"><strong>* 이 김치의 기원 *</strong><br>
-                서울과 경기·충청을 잇는 중부 지방은 사계절 기온 차가 뚜렷하고 내륙의 채소와 과일이 풍성했습니다. 진한 생선젓 대신 <strong>광천 추젓(새우젓)과 황태·다시마 육수, 아삭한 무채와 배</strong>로 맑고 시원한 국물 맛을 내는 중부식 김치가 대대로 이어져 온 배경입니다.</p>
-                <p class="dp-lead"><strong>* 왜 이 김치가 흥미롭고 유의미한가 *</strong><br>
-                “시판 김치는 너무 달거나 자극적이라 아이와 함께 먹기 부담스럽다”는 신세대 어머니들의 고민에서 찾은 기준점입니다. 인공 감미료 없이 <strong>재료 본연의 아삭함과 맑은 감칠맛</strong>으로 승부해, 온 가족이 매일 질리지 않고 먹는 집김치의 원형을 되살립니다.</p>
-                <table class="origin-mini-table">
-                  <tbody>
-                    <tr><th>배추</th><td>강원 고랭지·충북 괴산</td><th>고춧가루</th><td>충북 음성 국산 100%</td></tr>
-                    <tr><th>부재료</th><td>국산 배·무채·마늘</td><th>젓갈</th><td>충남 광천 추젓 100%</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <aside class="docent-spec">
-                <div class="ds-head">김치 도슨트 맛·숙성 안내</div>
-                <div class="taste-meters">
-                  <div class="meter"><span>맵기</span><div class="bar"><i style="width:40%"></i></div><b>2 / 5</b></div>
-                  <div class="meter"><span>단맛</span><div class="bar"><i style="width:50%"></i></div><b>2.5 / 5</b></div>
-                  <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:40%"></i></div><b>2 / 5</b></div>
-                  <div class="meter"><span>산미</span><div class="bar"><i style="width:30%"></i></div><b>1.5 / 5</b></div>
-                </div>
-                <div class="ferment-row">
-                  <span class="fr-lbl">출고 숙성</span>
-                  <ol class="ferment-steps">
-                    <li>갓 담근</li><li class="is-now">살짝 익은</li><li>잘 익은</li><li>푹 익은</li>
-                  </ol>
-                </div>
-                <dl class="ds-dl">
-                  <div><dt>계절 선정</dt><dd>겨울 김장이 물릴 무렵 온 가족이 매일 부담 없이 먹는 맑은 기준점</dd></div>
-                  <div><dt>어울리는 끼니</dt><dd>아이 반찬, 맑은 소고기뭇국, 잔치국수</dd></div>
-                  <div><dt>보관 팁</dt><dd>국물이 맑고 시원해 국수 육수나 동치미처럼 곁들여도 좋습니다.</dd></div>
-                </dl>
-              </aside>
-            </div>
-          </div>
-
-          <!-- 3: 여수 갓김치 -->
-          <div class="detail-sheet" role="tabpanel" id="panel-yeosu" aria-labelledby="tab-yeosu" data-docent-panel="yeosu" hidden>
-            <div class="detail-bar">
-              <span>▣ 김치 도슨트 상세해설 · NO.03</span>
-              <span class="db-origin">원산지 : 전남 여수 돌산 / 전남 해남 (100% 국산)</span>
-            </div>
-            <div class="detail-body">
-              <div class="detail-prose">
-                <h3>전남 여수 돌산 《바닷바람 맞은 알싸한 돌산 갓김치》</h3>
-                <p class="dp-lead"><strong>* 이 김치의 기원 *</strong><br>
-                여수 돌산도의 붉은 알칼리성 토양과 바닷바람을 맞고 자란 청갓은 일반 갓보다 섬유질이 부드럽고 특유의 톡 쏘는 매운향(시니그린)이 유독 깊습니다. 겨우내 먹던 배추김치에 입맛이 익숙해질 무렵 식탁의 리듬을 바꿔주는 남도 가정의 대표 별미입니다.</p>
-                <p class="dp-lead"><strong>* 왜 이 김치가 흥미롭고 유의미한가 *</strong><br>
-                한국에는 배추김치 너머 수십 가지 제철·집안 김치가 살아 있습니다. 김치로는 <strong>‘깍두기 반장’이 전국 가정과 로컬 장인을 직접 찾아 기록하는 이야기</strong>를 구독으로 잇습니다. 배추김치 하나만 반복하던 식탁에 사계절 우리 땅을 여행하는 즐거움을 더합니다.</p>
-                <table class="origin-mini-table">
-                  <tbody>
-                    <tr><th>청갓</th><td>전남 여수 돌산 100%</td><th>고춧가루</th><td>전남 해남 국산 100%</td></tr>
-                    <tr><th>부재료</th><td>국산 마늘·생강·통깨</td><th>액젓</th><td>여수 국산 멸치액젓</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <aside class="docent-spec">
-                <div class="ds-head">김치 도슨트 맛·숙성 안내</div>
-                <div class="taste-meters">
-                  <div class="meter"><span>맵기</span><div class="bar"><i style="width:70%"></i></div><b>3.5 / 5</b></div>
-                  <div class="meter"><span>단맛</span><div class="bar"><i style="width:20%"></i></div><b>1 / 5</b></div>
-                  <div class="meter"><span>젓갈 풍미</span><div class="bar"><i style="width:80%"></i></div><b>4 / 5</b></div>
-                  <div class="meter"><span>산미</span><div class="bar"><i style="width:50%"></i></div><b>2.5 / 5</b></div>
-                </div>
-                <div class="ferment-row">
-                  <span class="fr-lbl">출고 숙성</span>
-                  <ol class="ferment-steps">
-                    <li>갓 담근</li><li>살짝 익은</li><li class="is-now">잘 익은</li><li>푹 익은</li>
-                  </ol>
-                </div>
-                <dl class="ds-dl">
-                  <div><dt>계절 선정</dt><dd>갓이 가장 연하고 향이 오를 때 배추김치 사이 입맛을 깨우는 별미</dd></div>
-                  <div><dt>어울리는 끼니</dt><dd>삼겹살 구이, 짜장라면, 뜨끈한 감자수제비</dd></div>
-                  <div><dt>보관 팁</dt><dd>제조 4~7일 차, 살짝 익어 톡 쏘는 탄산감이 오를 때가 가장 맛있습니다.</dd></div>
-                </dl>
-              </aside>
-            </div>
-          </div>
-          <p class="tiny-note">※ 위 3종은 김치로가 준비 중인 도슨트 큐레이션 구성 예시입니다. 실제 첫 구독의 라인업·중량·가격은 사전예약자분들께 가장 먼저 공개됩니다.</p>
-        </section>
-
-        <!-- 3-5. 야곱이네 흑염소농장식 순백색 3열 [N] 게시판 (문제제기 · 해결방식 · 구독안내) -->
-        <section class="sec-block" id="why" aria-labelledby="boards-title">
-          <h2 class="clean-underline-title" id="boards-title">왜 김치로인가 · 우리가 확인한 현장과 해결 방식</h2>
-
-          <div class="boards-3col">
-            <div class="board-col">
-              <div class="bc-head"><strong>공지 · 현장 현황</strong><span>2026 기록</span></div>
-              <ul class="bc-list">
-                <li><i class="ico-n">N</i> <span>사 먹는 김치 가구 <b>41.4%</b> 돌파 (KREI 2026)</span></li>
-                <li><i class="ico-n">N</i> <span>맘카페 김장 글 올해 <b>70% 이상</b> 감소, 구매 문의 폭증</span></li>
-                <li><i class="ico-n">N</i> <span>지난해 중국산 수입 김치 <b>33만 6천 톤</b> 역대 최대</span></li>
-                <li><i class="ico-dot">·</i> <span>쇼핑몰 ‘국산’ 표기도 고춧가루·양념 원산지는 불투명</span></li>
-                <li><i class="ico-dot">·</i> <span>열 명 중 일곱이 “뚜껑 열기 전엔 맛을 알기 어렵다”</span></li>
-              </ul>
-            </div>
-
-            <div class="board-col">
-              <div class="bc-head"><strong>어머니들의 세 가지 고민</strong><span>WHY</span></div>
-              <ul class="bc-list">
-                <li><i class="ico-n">N</i> <span>가게에 원산지 묻자니 <b>까다로운 손님</b>으로 보일까 망설임</span></li>
-                <li><i class="ico-n">N</i> <span>3kg 큰 통 샀다가 입에 안 맞아 냉장고서 쉬어버림</span></li>
-                <li><i class="ico-n">N</i> <span>공장 표준 김치 말고 <b>집안 대대로 내려오는 손맛</b> 갈증</span></li>
-                <li><i class="ico-dot">·</i> <span>매번 어디서 주문할지 맘카페·지인에게 다시 찾는 피로</span></li>
-                <li><i class="ico-dot">·</i> <span>신중한 마음이 눈치 볼 일이 되어선 안 됩니다</span></li>
-              </ul>
-            </div>
-
-            <div class="board-col">
-              <div class="bc-head"><strong>김치로 구독 진행 안내</strong><span>HOW</span></div>
-              <ul class="bc-list">
-                <li><i class="ico-n">N</i> <span><b>STEP 1.</b> 깍두기 반장이 전국 가정 김치 직접 인터뷰</span></li>
-                <li><i class="ico-n">N</i> <span><b>STEP 2.</b> 배추·고춧가루·마늘·젓갈 국산 위생 제조</span></li>
-                <li><i class="ico-n">N</i> <span><b>STEP 3.</b> 큰 통 전 소량 <b>‘맛보기 팩’</b>으로 취향 확인</span></li>
-                <li><i class="ico-dot">·</i> <span><b>STEP 4.</b> 김치 도슨트 카드와 우리 집 속도에 맞춰 정기배송</span></li>
-                <li><i class="ico-dot">·</i> <span>새 김치 발견도, 마음에 든 한 집 이어받기도 자유롭게</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="quote-strip">
-            “김치로의 목표는 국산 김치를 <strong>‘확인해야 하는 걱정거리’</strong>가 아니라 <strong>‘골라 먹는 즐거움’</strong>으로 바꾸는 것입니다.<br>
-            엄마가 다시 고르고 묻지 않아도, 믿을 수 있는 국산 김치가 식탁에 끊기지 않습니다.”
-          </div>
-        </section>
-
-        <!-- 3-6. 깍두기 반장 현장 취재기 & 마무리 사전예약 (해인사통 백지 에디토리얼) -->
-        <section class="sec-block" id="story" aria-labelledby="banjang-title">
-          <h2 class="clean-underline-title" id="banjang-title">깍두기 반장이 찾아간다 · 김치로의 세 가지 약속</h2>
-
-          <div class="banjang-row" id="banjang">
-            <img src="./assets/banner_banjang_gtq.webp" alt="깍두기 반장이 직접 찾아갑니다 — 인터넷에는 없는 집집마다의 김치 레시피와 김장 현장을 직접 인터뷰해 기록합니다" width="520" height="320">
-            <div class="banjang-text">
-              <p>저희는 김치로 인스타그램에서 <strong>‘깍두기 반장’</strong>으로 활동하며 전국 여러 가정을 직접 찾아갑니다. 인터넷에는 없는 집집마다의 김장 과정과 대대로 내려오는 레시피를 기록하고, 계절마다 특별한 김치를 골라 <strong>산지 확인된 100% 국산 재료로 위생 기준을 갖춘 제조사</strong>에서 그대로 만들어 보내드립니다.</p>
-              <table class="promise-clean-table">
-                <tbody>
-                  <tr><th>약속 01</th><td><strong>속까지 100% 국산</strong> — 배추·고춧가루·마늘·젓갈 산지를 모두 확인해 적습니다.</td></tr>
-                  <tr><th>약속 02</th><td><strong>제조일·숙성 안내</strong> — 어느 날 담가 어느 익힘 단계로 도착하는지 미리 알립니다.</td></tr>
-                  <tr><th>약속 03</th><td><strong>생산자·식탁 선순환</strong> — 정직한 로컬 제조사와 우리 집 식탁을 바로 잇습니다.</td></tr>
-                </tbody>
-              </table>
-              <div class="bottom-cta-row">
-                <a class="bottom-reserve-btn" href="#reserve" data-waitlist-cta data-position="story">★ 무료 김치 구독 사전예약하러 올라가기 ▲</a>
-              </div>
-            </div>
+          <div class="mb-box" id="why">
+            <div class="mb-title">■ 왜 지금 국산 김치인가 ■</div>
+            <ul class="mb-list">
+              <li><i class="ico-n">N</i> <span>김치 사 먹는 가구 <b>41.4%</b>, 맘카페 김장 글 70%↓</span></li>
+              <li><i class="ico-n">N</i> <span>지난해 중국산 수입 김치 <b>33만 6천 톤</b> 역대 최대</span></li>
+              <li><i class="ico-n">N</i> <span>묻기 민망하고 맛도 모르던 김치 — 도슨트 카드로 해결</span></li>
+              <li>· <a href="#reserve" data-waitlist-cta data-position="story"><b>[바로가기] 확인 걱정거리 → 골라 먹는 즐거움, 사전예약 ▲</b></a></li>
+            </ul>
           </div>
         </section>
 
         <div id="story-end" aria-hidden="true"></div>
       </main>
 
-      <!-- 좌측 순백색 고정 사이드바 (다물도홍어 × 해인사통 정확 오마주) -->
-      <aside class="sidebar" aria-label="김치로 메뉴 및 안내">
-        <a class="side-logo" href="#top" aria-label="김치로 홈">
-          <span class="sl-brush">김치로</span>
-          <span class="sl-seal" aria-hidden="true"><span>김</span><span>치</span><span>로</span><span>印</span></span>
-        </a>
+      <!-- 좌측 168px 클래식 사이드바 (소백산 오정주 정확 오마주!) -->
+      <aside class="oj-sidebar" aria-label="깍두기 반장 및 현장 달력">
+        <!-- 실제 업로드된 깍두기 반장 초상 박스 -->
+        <div class="portrait-box">
+          <img src="./assets/kakdugi_banjang.webp" alt="김치로 깍두기 반장 캐릭터" width="128" height="128">
+        </div>
+        <div class="portrait-cap">깍두기 반장</div>
 
-        <div class="side-section-label">
-          <strong>MENU / 메뉴소개</strong>
-          <span>welcome to kimchiro</span>
+        <!-- 현재 사전예약 현황 raw 박스 -->
+        <div class="status-raw-box">
+          <div class="sr-head">현재사전예약현황</div>
+          <div class="sr-row">상태 : <b>무료접수</b></div>
+          <div class="sr-row">결제 : 0원 (없음)</div>
         </div>
 
-        <nav class="side-menu-box" aria-label="좌측 메뉴">
-          <ul>
-            <li><a href="#reserve" class="is-hi" data-waitlist-cta data-position="sidebar">· 무료 사전예약 접수</a></li>
-            <li><a href="#docent" data-jump-docent="haenam">· 해남 멸치젓 포기김치</a></li>
-            <li><a href="#docent" data-jump-docent="jungbu">· 중부식 맑은 배추김치</a></li>
-            <li><a href="#docent" data-jump-docent="yeosu">· 여수 돌산 갓김치</a></li>
-            <li><a href="#why">· 공지 · 현장 기록</a></li>
-            <li><a href="#banjang">· 깍두기 반장 취재기</a></li>
-            <li><a href="#story">· 구독 · 맛보기 팩 안내</a></li>
-          </ul>
-        </nav>
-
-        <!-- 다물도홍어식 사선 모서리 띠 안내 박스 (가짜 계좌/전화 대신 정직한 안내!) -->
-        <div class="side-info-box">
-          <div class="diag-ribbon" aria-hidden="true"></div>
-          <div class="sib-head">[사전예약 안내]</div>
-          <p>예약비 : <strong>100% 무료</strong><br>결제·자동배송 없음<br>오픈 확정 시 우선 안내</p>
-
-          <div class="sib-head">[원산지 확인 기준]</div>
-          <p>배추·무 : 100% 국산<br>고춧가루 : 100% 국산<br>마늘·젓갈 : 100% 국산<br>위생 기준 제조사 생산</p>
-
-          <div class="sib-head">[운영자 문의·취소]</div>
-          <p class="sib-mail"><a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의">thquddnr123@gmail.com</a></p>
+        <!-- 2026년 12월 클래식 미니 달력 (오정주 시그니처!) -->
+        <div class="mini-cal" aria-label="2026년 12월 달력">
+          <div class="cal-head">◀2026년▶ &nbsp;◀12월▶</div>
+          <table>
+            <thead>
+              <tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr>
+            </thead>
+            <tbody>
+              <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td class="sat today">5</td></tr>
+              <tr><td class="sun">6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td class="sat">12</td></tr>
+              <tr><td class="sun">13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td class="sat">19</td></tr>
+              <tr><td class="sun">20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td class="sat">26</td></tr>
+              <tr><td class="sun">27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <!-- 해인사통식 좌측 담백한 사진+낙관 카드 -->
-        <a class="side-promo" href="#banjang">
-          <img src="./assets/kakdugi_banjang.webp" alt="깍두기 반장 캐릭터" width="180" height="180">
-          <div class="sp-cap">
-            <span class="sp-seal" aria-hidden="true"><span>국</span><span>산</span><span>김</span><span>치</span></span>
-            <div>
-              <strong>깍두기 반장이</strong>
-              <span>직접 찾아갑니다</span>
-            </div>
-          </div>
-        </a>
+        <!-- 파스텔 원형 버튼 2개 (오정주 E-mail / 오시는길 오마주) -->
+        <div class="pastel-btns">
+          <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의" class="pbtn yellow">E-mail<br>문의</a>
+          <a href="#reserve" class="pbtn green" data-waitlist-cta data-position="sidebar">무료<br>사전예약</a>
+        </div>
+
+        <!-- 오정주식 테라코타(#B24A1E) 중앙 정렬 실측 기록 -->
+        <div class="raw-stats">
+          <div class="rs-title">현장실측기록</div>
+          <div>중국산수입:336,221t</div>
+          <div>사먹는가구:41.4%</div>
+          <div>맘카페김장:-70%</div>
+          <div>국산원재료:100%</div>
+          <div>사전예약비:0원</div>
+        </div>
+
+        <button type="button" class="bm-link" id="bookmark-btn">★ 즐겨찾기 추가</button>
       </aside>
     </div>
 
-    <!-- 4. 해인사통식 순백색 3단 푸터 -->
-    <footer class="white-footer">
-      <div class="wf-nav">
-        <a href="#why">김치로 소개</a><span>|</span>
-        <a href="#reserve" data-waitlist-cta data-position="footer">무료 사전예약</a><span>|</span>
-        <a href="#docent">김치 도슨트</a><span>|</span>
-        <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20취소">개인정보·예약취소</a>
-      </div>
-
-      <div class="wf-grid">
-        <div class="wf-col">
-          <div class="wf-kicker">고/객/안/내</div>
-          <div class="wf-big">무료 사전예약</div>
-          <p>구독 구성과 가격이 확정되면 연락처로 먼저 알려드립니다.<br>문의·삭제 요청: <a href="mailto:thquddnr123@gmail.com">thquddnr123@gmail.com</a></p>
-        </div>
-        <div class="wf-col">
-          <div class="wf-kicker">원/산/지/기/준</div>
-          <p><strong>배추 · 고춧가루 · 마늘 · 젓갈 100% 국산</strong><br>집집마다의 김치 레시피를 산지 확인된 국산 재료로<br>위생 기준을 갖춘 제조사에서 그대로 담급니다.</p>
-        </div>
-        <div class="wf-icons">
-          <a href="#reserve" class="wf-circle" data-waitlist-cta data-position="footer-icon"><span>예약</span><small>사전예약</small></a>
-          <a href="#docent" class="wf-circle"><span>해설</span><small>도슨트</small></a>
-          <a href="#banjang" class="wf-circle"><span>취재</span><small>반장기</small></a>
-        </div>
-      </div>
-
-      <p class="wf-copy">Copyright © 2026 김치로(KIMCHIRO). All rights reserved. · 본 페이지는 정식 구독 출시 전 수요 확인을 위한 무료 사전예약 페이지입니다.</p>
+    <!-- 4. 하단 소프트 페더링 한옥 마당 배너 + 오정주식 중앙 정렬 저작권 푸터 -->
+    <div class="oj-footer-art" aria-hidden="true">
+      <img src="./assets/ojungju_footer_hanok.webp" alt="" width="900" height="150">
+    </div>
+    <footer class="oj-footer">
+      <p>* copyright 2026 kimchiro all rights reserved . 무료 사전예약 접수 중 *</p>
+      <p>집집마다의 손맛을 100% 국산 재료로 잇는 구독 · 문의 및 예약취소: <a href="mailto:thquddnr123@gmail.com">thquddnr123@gmail.com</a></p>
     </footer>
   </div>
 </body>
