@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=ojungju-1">
-  <script src="./config.js?v=ojungju-1" defer></script>
-  <script src="./app.js?v=ojungju-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=ojungju-2">
+  <script src="./config.js?v=ojungju-2" defer></script>
+  <script src="./app.js?v=ojungju-2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#reservation-form">사전예약 양식으로 건너뛰기</a>
@@ -19,22 +19,24 @@
   <div class="oj-wrap">
     <!-- 1. 소백산 오정주식 포토샵 페더링 상단 헤더 -->
     <header class="oj-header">
-      <img
-        src="./assets/ojungju_header_feathered.webp"
-        alt="국산김치 김치로 — 전국 집안 전통 손맛 정기구독. 배추·고춧가루·마늘·젓갈까지 산지 확인된 100% 국산 재료로 위생 기준 제조사에서 그대로 담아 집으로 보내드리는 국산김치 구독"
-        width="900"
-        height="235"
-        fetchpriority="high"
-      >
+      <a href="./index.html" aria-label="국산김치 김치로 홈으로">
+        <img
+          src="./assets/ojungju_header_feathered.webp"
+          alt="국산김치 김치로 — 전국 집안 전통 손맛 정기구독. 배추·고춧가루·마늘·젓갈까지 산지 확인된 100% 국산 재료로 위생 기준 제조사에서 그대로 담아 집으로 보내드리는 국산김치 구독"
+          width="900"
+          height="235"
+          fetchpriority="high"
+        >
+      </a>
     </header>
 
-    <!-- 2. 얇은 갈색 ::Home 클래식 네비게이션 띠 (오정주 정확 오마주) -->
+    <!-- 2. 얇은 갈색 ::Home 클래식 네비게이션 띠 (추가 페이지 이동 연결) -->
     <nav class="oj-nav" aria-label="주 메뉴">
-      <a href="#top" class="home-link">::Home</a>
+      <a href="./index.html" class="home-link is-current" aria-current="page">::Home</a>
       <a href="#reserve" data-waitlist-cta data-position="header">무료 사전예약</a>
       <a href="#docent">집안·장인 김치</a>
-      <a href="#banjang">깍두기 반장이란?</a>
-      <a href="#why">왜 김치로인가</a>
+      <a href="./banjang.html">깍두기 반장이란?</a>
+      <a href="./why.html">왜 김치로인가</a>
       <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의">문의·취소</a>
     </nav>
 
@@ -44,7 +46,7 @@
       <!-- 우측 본문 (모바일에서 먼저 노출되도록 HTML 선배치) -->
       <main class="oj-main">
 
-        <!-- 3-1. 상단 2분할: 좌측 무료 사전예약 표 + 우측 페더링 김장 사진 (오정주 상단 구조!) -->
+        <!-- 3-1. 상단 2분할: 최우선 강조된 김치 구독 사전예약 박스 + 페더링 김장 사진 -->
         <section class="top-split" id="reserve" aria-labelledby="hero-title">
           <div class="reserve-col">
             <div class="oj-sec-head">
@@ -53,8 +55,12 @@
               <span class="sub-tag">무료 · 결제없음</span>
             </div>
 
+            <div class="reserve-ribbon">
+              ▶ <b>10초 무료 신청</b> · 가격/주기 확정 전 첫 <b>맛보기 팩</b> 소식을 가장 먼저 보내드립니다.
+            </div>
+
             <p class="batang-intro">
-              가격과 주기를 정하기 전, <strong>집집마다 내려오는 국산 김치 구독</strong>을 기다리는 분을 찾고 있습니다. 연락처 한 가지만 남기시면 첫 맛보기 팩 소식을 먼저 전해드립니다.
+              매번 국산 김치를 다시 찾지 않아도 되도록, <strong>집집마다 내려오는 100% 국산 김치 구독</strong>을 준비 중입니다. 연락처 한 가지만 남기시면 됩니다.
             </p>
 
             <form id="reservation-form" method="post" action="https://formsubmit.co/thquddnr123@gmail.com" aria-labelledby="hero-title">
@@ -79,11 +85,11 @@
                   <tr>
                     <th scope="row"><label id="contact-label" for="contact">이메일 주소</label></th>
                     <td>
-                      <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required>
+                      <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="여기에 이메일을 입력하세요 (name@example.com)" required>
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row">동의</th>
+                    <th scope="row">필수동의</th>
                     <td>
                       <label class="consent">
                         <input id="consent" name="consent" type="checkbox" value="yes" required>
@@ -98,21 +104,28 @@
                 </tbody>
               </table>
 
+              <!-- 오직 이 버튼만 2000년대 번쩍번쩍 레인보우 GIF! -->
               <div class="submit-row">
-                <button id="submit-reservation" class="button primary" type="submit">★ 무료 사전예약 접수하기</button>
+                <button id="submit-reservation" class="button primary-gif" type="submit" aria-label="무료 사전예약 접수하기">
+                  <span class="btn-gif-wrap">
+                    <img src="./assets/btn_reserve_rainbow.gif" alt="★ 무료 사전예약 접수하기 ★" width="440" height="58">
+                  </span>
+                  <span class="btn-status-text" hidden></span>
+                </button>
               </div>
               <p id="form-status" role="status" aria-live="polite"></p>
-              <p class="tiny-note">※ 무료 예약이며 결제·정기배송은 시작되지 않습니다.</p>
+              <p class="tiny-note">※ 100% 무료 예약이며 결제·자동 정기배송은 절대 시작되지 않습니다.</p>
               <noscript><p>자바스크립트를 끈 경우 <a href="mailto:thquddnr123@gmail.com?subject=김치로%20구독%20사전예약">이메일로 사전예약</a>해 주세요.</p></noscript>
             </form>
           </div>
 
           <div class="side-photo-col" aria-hidden="true">
             <img src="./assets/ojungju_side_kimchi.webp" alt="" width="320" height="280">
+            <p class="side-photo-cap">배추·고춧가루·마늘·젓갈까지<br>산지 확인 100% 국산</p>
           </div>
         </section>
 
-        <!-- 3-2. 집안·장인 페르소나 김치 소개 (간결화 + 페르소나 극대화!) -->
+        <!-- 3-2. 집안·장인 페르소나 김치 소개 -->
         <section class="oj-section" id="docent" aria-labelledby="docent-title">
           <div class="oj-sec-head">
             <span class="bul">◆</span>
@@ -140,7 +153,7 @@
             </button>
           </div>
 
-          <!-- 간결한 도슨트 기록표 1 -->
+          <!-- 도슨트 기록표 1 -->
           <div class="docent-card is-active" role="tabpanel" id="panel-haenam" aria-labelledby="tab-haenam" data-docent-panel="haenam">
             <div class="dc-head">
               <strong>《해남 윤씨 종가 3대손 며느리 집 김치》</strong>
@@ -168,7 +181,7 @@
             </table>
           </div>
 
-          <!-- 간결한 도슨트 기록표 2 -->
+          <!-- 도슨트 기록표 2 -->
           <div class="docent-card" role="tabpanel" id="panel-jungbu" aria-labelledby="tab-jungbu" data-docent-panel="jungbu" hidden>
             <div class="dc-head">
               <strong>《종로 38년 노포 국밥집 할머니 비밀 김치》</strong>
@@ -196,7 +209,7 @@
             </table>
           </div>
 
-          <!-- 간결한 도슨트 기록표 3 -->
+          <!-- 도슨트 기록표 3 -->
           <div class="docent-card" role="tabpanel" id="panel-yeosu" aria-labelledby="tab-yeosu" data-docent-panel="yeosu" hidden>
             <div class="dc-head">
               <strong>《여수 돌산 앞바다 40년 장인 갓김치》</strong>
@@ -227,26 +240,36 @@
           <p class="tiny-note">※ 위 3종은 김치로가 구상 중인 집안·장인 큐레이션 페르소나 예시이며, 실제 첫 구독 라인업은 사전예약자분들께 가장 먼저 공개합니다.</p>
         </section>
 
-        <!-- 3-3. 하단 2열 거친 미니게시판 (오정주 멀티게시판 / Fragmentary thoughts 정확 오마주!) -->
+        <!-- 3-3. 하단 2열 거친 미니게시판 (원본 내용 그대로 유지 + 전용 추가 페이지로 이동!) -->
         <section class="mini-boards" id="story" aria-label="깍두기 반장 취재기 및 김치로 소개">
           <div class="mb-box" id="banjang">
-            <div class="mb-title">■ 깍두기 반장이 찾아간다 ■</div>
+            <div class="mb-title">
+              <a href="./banjang.html" class="mb-heading">■ 깍두기 반장이 찾아간다 ■</a>
+              <a href="./banjang.html" class="mb-more">만화 7화 보기 &gt;&gt;</a>
+            </div>
             <div class="mb-banjang">
-              <img src="./assets/kakdugi_banjang.webp" alt="깍두기 반장 캐릭터" width="94" height="94">
+              <a href="./banjang.html">
+                <img src="./assets/kakdugi_banjang.webp" alt="깍두기 반장 캐릭터" width="94" height="94">
+              </a>
               <div class="mb-copy">
                 <p><i class="ico-n">N</i> <b>인스타그램 ‘김치로’ 현장 취재</b></p>
                 <p>김치에 진심인 ‘깍두기 반장’이 전국 집집마다의 숨은 레시피와 김장 현장을 직접 인터뷰합니다. 선별한 레시피는 <b>배추·고춧가루·마늘·젓갈 모두 국산</b>으로 위생 제조사에서 그대로 담아, 작은 <b>맛보기 팩</b>부터 우리 집 속도에 맞춰 정기배송합니다.</p>
+                <a href="./banjang.html" class="mb-action-link">[▶ 깍두기 반장 탄생기 연재만화(전 7화) 보러가기]</a>
               </div>
             </div>
           </div>
 
           <div class="mb-box" id="why">
-            <div class="mb-title">■ 왜 지금 국산 김치인가 ■</div>
+            <div class="mb-title">
+              <a href="./why.html" class="mb-heading">■ 왜 지금 국산 김치인가 ■</a>
+              <a href="./why.html" class="mb-more">조사자료 더보기 &gt;&gt;</a>
+            </div>
             <ul class="mb-list">
-              <li><i class="ico-n">N</i> <span>김치 사 먹는 가구 <b>41.4%</b>, 맘카페 김장 글 70%↓</span></li>
-              <li><i class="ico-n">N</i> <span>지난해 중국산 수입 김치 <b>33만 6천 톤</b> 역대 최대</span></li>
-              <li><i class="ico-n">N</i> <span>묻기 민망하고 맛도 모르던 김치 — 도슨트 카드로 해결</span></li>
-              <li>· <a href="#reserve" data-waitlist-cta data-position="story"><b>[바로가기] 확인 걱정거리 → 골라 먹는 즐거움, 사전예약 ▲</b></a></li>
+              <li><i class="ico-n">N</i> <a href="./why.html#sec-market">김치 사 먹는 가구 <b>41.4%</b>, 맘카페 김장 글 70%↓</a></li>
+              <li><i class="ico-n">N</i> <a href="./why.html#sec-market">지난해 중국산 수입 김치 <b>33만 6천 톤</b> 역대 최대</a></li>
+              <li><i class="ico-n">N</i> <a href="./why.html#sec-shymom">묻기 민망하고 맛도 모르던 김치 — 도슨트 카드로 해결</a></li>
+              <li>· <a href="./why.html"><b>[상세보기] KREI·맘카페 1.2만 건·설문 조사 전문 읽기 &gt;&gt;</b></a></li>
+              <li>· <a href="#reserve" class="red-go" data-waitlist-cta data-position="story"><b>[사전예약] 확인 걱정거리 → 골라 먹는 즐거움 ▲</b></a></li>
             </ul>
           </div>
         </section>
@@ -254,22 +277,21 @@
         <div id="story-end" aria-hidden="true"></div>
       </main>
 
-      <!-- 좌측 168px 클래식 사이드바 (소백산 오정주 정확 오마주!) -->
+      <!-- 좌측 168px 클래식 사이드바 -->
       <aside class="oj-sidebar" aria-label="깍두기 반장 및 현장 달력">
-        <!-- 실제 업로드된 깍두기 반장 초상 박스 -->
         <div class="portrait-box">
-          <img src="./assets/kakdugi_banjang.webp" alt="김치로 깍두기 반장 캐릭터" width="128" height="128">
+          <a href="./banjang.html" title="깍두기 반장 연재만화 보러가기">
+            <img src="./assets/kakdugi_banjang.webp" alt="김치로 깍두기 반장 캐릭터" width="128" height="128">
+          </a>
         </div>
-        <div class="portrait-cap">깍두기 반장</div>
+        <div class="portrait-cap"><a href="./banjang.html">깍두기 반장 [만화▶]</a></div>
 
-        <!-- 현재 사전예약 현황 raw 박스 -->
         <div class="status-raw-box">
           <div class="sr-head">현재사전예약현황</div>
           <div class="sr-row">상태 : <b>무료접수</b></div>
           <div class="sr-row">결제 : 0원 (없음)</div>
         </div>
 
-        <!-- 2026년 12월 클래식 미니 달력 (오정주 시그니처!) -->
         <div class="mini-cal" aria-label="2026년 12월 달력">
           <div class="cal-head">◀2026년▶ &nbsp;◀12월▶</div>
           <table>
@@ -286,13 +308,11 @@
           </table>
         </div>
 
-        <!-- 파스텔 원형 버튼 2개 (오정주 E-mail / 오시는길 오마주) -->
         <div class="pastel-btns">
           <a href="mailto:thquddnr123@gmail.com?subject=김치로%20사전예약%20문의" class="pbtn yellow">E-mail<br>문의</a>
           <a href="#reserve" class="pbtn green" data-waitlist-cta data-position="sidebar">무료<br>사전예약</a>
         </div>
 
-        <!-- 오정주식 테라코타(#B24A1E) 중앙 정렬 실측 기록 -->
         <div class="raw-stats">
           <div class="rs-title">현장실측기록</div>
           <div>중국산수입:336,221t</div>
@@ -300,6 +320,7 @@
           <div>맘카페김장:-70%</div>
           <div>국산원재료:100%</div>
           <div>사전예약비:0원</div>
+          <a href="./why.html" class="rs-more">[조사 전문 보기▶]</a>
         </div>
 
         <button type="button" class="bm-link" id="bookmark-btn">★ 즐겨찾기 추가</button>

@@ -1,4 +1,4 @@
-/* Korean 2005 Raw HTML Tosok Style v3 — 소백산 오정주 (ojungju.co.kr) + 궁서/바탕/굴림 */
+/* Korean 2005 Raw HTML Tosok Style v3.1 — 소백산 오정주 + 레인보우 GIF CTA + 게시판/만화 서브페이지 */
 :root {
   --canvas-white: #FFFFFF;
   --input-warm: #FBF8F4;
@@ -70,6 +70,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 /* 1. 포토샵 페더링 상단 헤더 */
+.oj-header a { display: block; }
 .oj-header img { width: 100%; height: auto; }
 
 /* 2. 얇은 갈색 ::Home 네비게이션 띠 */
@@ -86,10 +87,15 @@ img { display: block; max-width: 100%; height: auto; }
 .oj-nav a {
   color: #FAF3E3;
   font: 700 12px/1 var(--gulim);
-  padding: 8px 16px;
+  padding: 8px 15px;
   letter-spacing: -0.01em;
 }
 .oj-nav a.home-link { color: #FFE39E; }
+.oj-nav a.is-current {
+  background: #3F2910;
+  color: #FFE9A8;
+  box-shadow: inset 0 -2px 0 #F2C96B;
+}
 .oj-nav a:hover {
   background: var(--brown-dark);
   color: #FFFFFF;
@@ -136,6 +142,8 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--ink-primary);
   margin-bottom: 10px;
 }
+.portrait-cap a { color: var(--ink-primary); }
+.portrait-cap a:hover { color: var(--accent-red); }
 
 .status-raw-box {
   border: 1px solid #777777;
@@ -214,6 +222,14 @@ img { display: block; max-width: 100%; height: auto; }
   font-weight: 700;
   margin-bottom: 2px;
 }
+.rs-more {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--link-blue);
+  text-decoration: underline;
+}
 .bm-link {
   background: var(--surface-soft);
   border: 1px solid #999999;
@@ -224,7 +240,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .bm-link:hover { background: #EAE6DC; }
 
-/* 섹션 공통 헤더 (오정주 얇은 점선/실선 + 작은 마름모) */
+/* 섹션 공통 헤더 */
 .oj-sec-head {
   display: flex;
   flex-wrap: wrap;
@@ -250,7 +266,7 @@ img { display: block; max-width: 100%; height: auto; }
   color: #FFFFFF;
   font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 2px 7px;
 }
 .more-tag {
   margin-left: auto;
@@ -258,17 +274,44 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--terracotta);
 }
 
-/* 3-1. 상단 2분할 (사전예약 표 + 페더링 사진) */
+/* 3-1. 상단 2분할 — 사전예약 접수 박스 최우선 강조 (버튼만 번쩍이는 GIF, 폼은 정적이고 또렷하게!) */
 .top-split {
   display: grid;
-  grid-template-columns: 1fr 240px;
+  grid-template-columns: 1fr 216px;
   gap: 14px;
   align-items: start;
 }
+.reserve-col {
+  border: 2px solid var(--primary);
+  outline: 1px solid #D8C9B2;
+  outline-offset: 2px;
+  background: #FFFDF8;
+  padding: 12px 13px 11px;
+  box-shadow: 3px 3px 0 #ECE5D8;
+}
+.reserve-col .oj-sec-head {
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.reserve-col .oj-sec-head h1 {
+  font-size: 22px;
+  color: var(--brown-dark);
+}
+.reserve-ribbon {
+  background: #F4EFE4;
+  border: 1px solid #D4C4A8;
+  border-left: 4px solid var(--accent-red);
+  padding: 5px 8px;
+  margin-bottom: 9px;
+  font: 700 12px/1.5 var(--batang);
+  color: var(--ink-primary);
+}
+.reserve-ribbon b { color: var(--accent-red); }
 .batang-intro {
   font-family: var(--batang);
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--ink-primary);
   margin-bottom: 9px;
 }
@@ -277,75 +320,123 @@ img { display: block; max-width: 100%; height: auto; }
 .raw-form-table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 2px solid #704E28;
-  border-bottom: 1px solid #BBBBBB;
-  margin-bottom: 9px;
+  border: 1px solid #B9AA92;
+  border-top: 2px solid var(--primary);
+  margin-bottom: 10px;
+  background: #FFFFFF;
 }
 .raw-form-table th, .raw-form-table td {
   border-bottom: 1px solid #E0DDD5;
-  padding: 7px 8px;
+  padding: 8px 9px;
   text-align: left;
   vertical-align: middle;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .raw-form-table th {
-  width: 78px;
-  background: var(--surface-soft);
-  color: var(--ink-primary);
+  width: 82px;
+  background: #F3EEE3;
+  color: var(--brown-dark);
   font-weight: 700;
-  border-right: 1px solid #E0DDD5;
+  border-right: 1px solid #D8CEBC;
+  white-space: nowrap;
 }
 .method { border: 0; padding: 0; margin: 0; }
-.method-choices { display: flex; gap: 14px; }
-.method-choices label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 700; color: var(--ink-primary); }
-.method input, .consent input { accent-color: var(--primary); margin: 0; }
+.method-choices { display: flex; gap: 16px; }
+.method-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 13px;
+}
+.method input, .consent input { accent-color: var(--accent-red); margin: 0; }
 
 #contact {
   width: 100%;
-  height: 30px;
-  padding: 4px 8px;
-  border: 1px solid #999999;
-  background: var(--input-warm);
-  font: 12.5px var(--gulim);
+  height: 36px;
+  padding: 6px 10px;
+  border: 2px solid var(--primary);
+  background: #FFFFFF;
+  font: 700 13.5px var(--gulim);
   color: var(--ink-primary);
 }
-.consent { display: flex; gap: 5px; align-items: flex-start; cursor: pointer; line-height: 1.45; color: var(--ink-primary); }
-.consent input { margin-top: 2px; flex: 0 0 auto; }
+#contact::placeholder { color: #8A8478; font-weight: 400; }
+#contact:focus {
+  border-color: var(--accent-red);
+  background: #FFFDF2;
+  outline: none;
+}
+.consent {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  cursor: pointer;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  font-size: 12px;
+}
+.consent input { margin-top: 2px; flex: 0 0 auto; width: 15px; height: 15px; }
+.consent b { color: var(--accent-red); }
 .bot-field { display: none; }
 .privacy { margin-top: 4px; font-size: 11px; color: var(--ink-muted); }
 .privacy summary { cursor: pointer; color: var(--link-blue); text-decoration: underline; }
 .privacy p { margin-top: 3px; background: var(--surface-soft); padding: 6px; border: 1px solid #DDDDDD; }
 .privacy a { color: var(--link-blue); text-decoration: underline; }
 
+/* 2000년대 번쩍번쩍 레인보우 GIF 제출 버튼 (오직 버튼만 번쩍임!) */
 .submit-row { display: flex; }
-.button.primary {
+.button.primary-gif {
   width: 100%;
-  padding: 9px 14px;
-  background: linear-gradient(180deg, #BE2424 0%, #9E1616 100%);
-  color: #FFFFFF;
-  border: 1px solid #6E0B0B;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  font: 700 13.5px/1.3 var(--batang);
-  letter-spacing: 0.03em;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+  display: block;
+  line-height: 0;
 }
-.button.primary:hover { background: var(--accent-red-dark); }
-.button.primary:disabled { cursor: wait; opacity: 0.7; }
+.button.primary-gif .btn-gif-wrap { display: block; width: 100%; }
+.button.primary-gif img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.button.primary-gif:hover img { filter: brightness(1.06) contrast(1.04); }
+.button.primary-gif:active { transform: translateY(1px); }
+.button.primary-gif:disabled { cursor: wait; }
+.button.primary-gif.is-status-mode {
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #1E6B3A 0%, #144D29 100%);
+  color: #FFFFFF;
+  border: 2px solid #0C341B;
+  font: 700 14px/1.3 var(--batang);
+  letter-spacing: 0.03em;
+}
+.btn-status-text[hidden],
+.btn-gif-wrap[hidden] { display: none; }
+
 #form-status:not(:empty) {
-  margin-top: 6px;
-  padding: 6px 8px;
+  margin-top: 7px;
+  padding: 7px 9px;
   border: 1px solid var(--forest-trust);
   background: #F1F8F2;
   color: var(--forest-trust);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .tiny-note { margin-top: 5px; font-size: 11px; color: var(--ink-muted); }
 
-.side-photo-col { padding-top: 12px; }
+.side-photo-col { padding-top: 6px; }
 .side-photo-col img { width: 100%; height: auto; }
+.side-photo-cap {
+  margin-top: 6px;
+  text-align: center;
+  font: 11.5px/1.5 var(--batang);
+  color: var(--primary);
+}
 
-/* 3-2. 집안·장인 페르소나 김치 3열 (거친 검은 테두리 썸네일 + 간결한 기록표) */
+/* 3-2. 집안·장인 페르소나 김치 3열 */
 .persona-thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -429,7 +520,7 @@ img { display: block; max-width: 100%; height: auto; }
   padding: 1px 6px;
 }
 
-/* 3-3. 하단 2열 거친 미니게시판 (오정주 멀티게시판 오마주) */
+/* 3-3. 하단 2열 거친 미니게시판 (원본 내용 유지 + 추가 페이지 링크 보강) */
 .mini-boards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -438,19 +529,36 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .mb-box { min-width: 0; }
 .mb-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
   font: 700 12px/1.4 var(--gulim);
   color: #3D5B7A;
   border-bottom: 1px solid #D0D0D0;
   padding-bottom: 4px;
   margin-bottom: 8px;
 }
+.mb-title a.mb-heading { color: #3D5B7A; }
+.mb-title a.mb-heading:hover { color: var(--accent-red); }
+.mb-more {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--link-blue);
+  text-decoration: underline;
+  white-space: nowrap;
+}
 .mb-banjang {
   display: flex;
   gap: 10px;
   align-items: flex-start;
 }
-.mb-banjang img {
+.mb-banjang > a {
   flex: 0 0 84px;
+  width: 84px;
+  display: block;
+}
+.mb-banjang img {
   width: 84px;
   height: 84px;
   object-fit: contain;
@@ -460,6 +568,13 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .mb-copy p { font-size: 12px; line-height: 1.58; color: var(--ink-body); }
 .mb-copy p + p { margin-top: 4px; font-family: var(--batang); color: var(--ink-primary); }
+.mb-action-link {
+  display: inline-block;
+  margin-top: 6px;
+  font: 700 11.5px/1.4 var(--gulim);
+  color: var(--link-blue);
+  text-decoration: underline;
+}
 
 .mb-list { list-style: none; padding: 0; }
 .mb-list li {
@@ -472,7 +587,8 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--ink-body);
 }
 .mb-list b { color: var(--ink-primary); }
-.mb-list a { color: var(--accent-red); }
+.mb-list a { color: var(--link-blue); text-decoration: underline; }
+.mb-list a.red-go { color: var(--accent-red); }
 .ico-n {
   flex: 0 0 13px;
   height: 13px;
@@ -484,6 +600,314 @@ img { display: block; max-width: 100%; height: auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* =====================================================================
+   추가 페이지 공통 (2000년대 게시판 글보기 / 연재만화실)
+   ===================================================================== */
+.bbs-path {
+  font: 11px/1.4 var(--gulim);
+  color: var(--ink-muted);
+  border-bottom: 1px dotted #CCCCCC;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+.bbs-path a { color: var(--ink-muted); text-decoration: underline; }
+.bbs-path strong { color: var(--primary); }
+
+.bbs-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--primary);
+  border-bottom: 1px solid #999999;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.bbs-meta-table th, .bbs-meta-table td {
+  border-bottom: 1px solid #E2DDD3;
+  padding: 6px 9px;
+  text-align: left;
+}
+.bbs-meta-table th {
+  width: 84px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-weight: 700;
+  border-right: 1px solid #E2DDD3;
+  white-space: nowrap;
+}
+.bbs-meta-table td { color: var(--ink-primary); }
+.bbs-meta-table .post-title-cell {
+  font: 700 15px/1.4 var(--batang);
+  color: var(--ink-primary);
+}
+
+.bbs-article {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--batang);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  line-height: 1.78;
+}
+.bbs-chapter h2 {
+  font: 700 16px/1.4 var(--gungsuh);
+  color: var(--brown-dark);
+  border-bottom: 1px dashed #B8A98F;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.bbs-chapter p + p { margin-top: 8px; }
+
+.old-callout {
+  background: #FBF8F0;
+  border: 1px solid #CBB99B;
+  border-left: 4px solid var(--primary);
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.old-callout.warn {
+  background: #FFF6F4;
+  border-color: #DCA8A0;
+  border-left-color: var(--accent-red);
+}
+.old-callout strong { color: var(--accent-red); }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #888888;
+  margin: 10px 0;
+  font-family: var(--gulim);
+  font-size: 12px;
+}
+.data-table caption {
+  text-align: left;
+  font: 700 12px/1.5 var(--gulim);
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.data-table th, .data-table td {
+  border: 1px solid #CCCCCC;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+.data-table thead th {
+  background: #EFECE4;
+  color: var(--brown-dark);
+  font-weight: 700;
+  text-align: center;
+}
+.data-table td.num { text-align: right; font-weight: 700; white-space: nowrap; }
+.data-table td.emph { color: var(--accent-red); font-weight: 700; }
+.bar-cell { width: 140px; }
+.raw-bar {
+  display: block;
+  height: 11px;
+  background: #EFECE4;
+  border: 1px solid #BBBBBB;
+}
+.raw-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--terracotta);
+}
+.raw-bar > i.red { background: var(--accent-red); }
+.raw-bar > i.green { background: var(--forest-trust); }
+
+.raw-ul {
+  padding-left: 18px;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.raw-ul li b { color: var(--accent-red); }
+
+/* 깍두기 반장 연재만화실 전용 스타일 */
+.comic-profile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid #999999;
+  background: #FBF9F4;
+  padding: 11px 12px;
+}
+.comic-profile img {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  border: 1px solid #444444;
+  background: #FFFFFF;
+  padding: 2px;
+}
+.comic-profile-copy h2 {
+  font: 400 19px/1.3 var(--gungsuh);
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+}
+.comic-profile-copy p {
+  font: 13px/1.65 var(--batang);
+  color: var(--ink-primary);
+}
+.comic-profile-copy p + p { margin-top: 4px; font-size: 12px; color: var(--ink-body); }
+
+.comic-index-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--primary);
+  border-bottom: 1px solid #888888;
+  font-size: 12px;
+}
+.comic-index-table th, .comic-index-table td {
+  border-bottom: 1px dotted #CCCCCC;
+  padding: 6px 8px;
+  text-align: left;
+}
+.comic-index-table thead th {
+  background: var(--surface-soft);
+  color: var(--brown-dark);
+  border-bottom: 1px solid #BBBBBB;
+  text-align: center;
+}
+.comic-index-table td.ep-no {
+  width: 54px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+.comic-index-table td.ep-go {
+  width: 72px;
+  text-align: center;
+}
+.comic-index-table a { color: var(--ink-primary); font-weight: 700; }
+.comic-index-table a:hover { color: var(--accent-red); }
+.comic-index-table a.ep-btn {
+  color: var(--link-blue);
+  text-decoration: underline;
+  font-size: 11.5px;
+}
+
+.comic-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-soft);
+  border: 1px solid #BBBBBB;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.comic-mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.raw-btn {
+  background: #FFFFFF;
+  border: 1px solid #777777;
+  color: var(--ink-primary);
+  font: 700 11.5px/1 var(--gulim);
+  padding: 6px 10px;
+  cursor: pointer;
+  display: inline-block;
+}
+.raw-btn:hover { background: #EFECE4; text-decoration: none; }
+.raw-btn.is-active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--brown-dark);
+}
+
+.comic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.comic-episode {
+  border: 1px solid #555555;
+  background: #FFFFFF;
+}
+.comic-episode[hidden] { display: none; }
+.ep-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #EFECE4;
+  border-bottom: 1px solid #888888;
+  padding: 6px 10px;
+  font: 700 13px/1.3 var(--batang);
+  color: var(--brown-dark);
+}
+.ep-bar a {
+  font: 700 11px/1 var(--gulim);
+  color: var(--link-blue);
+  text-decoration: underline;
+}
+.ep-frame {
+  padding: 10px;
+  background: #FAF9F6;
+  text-align: center;
+}
+.ep-frame img {
+  margin: 0 auto;
+  max-width: 100%;
+  width: 620px;
+  height: auto;
+  border: 1px solid #333333;
+  background: #FFFFFF;
+}
+.ep-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-top: 1px dotted #CCCCCC;
+  background: #FFFFFF;
+  font-size: 11.5px;
+}
+.ep-pager a, .ep-pager button {
+  color: var(--link-blue);
+  font: 700 11.5px/1 var(--gulim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 4px;
+}
+.ep-pager .ep-note { color: var(--ink-muted); }
+
+/* 서브페이지 하단 사전예약 레인보우 CTA + 게시판 이동 바 */
+.subpage-cta-box {
+  border: 2px solid var(--primary);
+  background: #FFFDF8;
+  padding: 12px;
+  text-align: center;
+}
+.subpage-cta-box p {
+  font: 700 13.5px/1.6 var(--batang);
+  color: var(--ink-primary);
+  margin-bottom: 9px;
+}
+.subpage-cta-box p b { color: var(--accent-red); }
+.gif-cta-link {
+  display: inline-block;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+}
+.gif-cta-link img { width: 100%; height: auto; }
+
+.bbs-bottom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #CCCCCC;
 }
 
 #story-end { width: 1px; height: 1px; }
@@ -516,6 +940,8 @@ img { display: block; max-width: 100%; height: auto; }
   .side-photo-col { display: none; }
   .persona-thumbs, .mini-boards { grid-template-columns: 1fr; }
   .dc-table th { width: 88px; font-size: 11.5px; }
+  .comic-profile { flex-direction: column; text-align: center; }
+  .bar-cell { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
