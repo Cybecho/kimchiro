@@ -39,7 +39,7 @@
     const embedUrl = new URL("/embed/" + formId, tallyOrigin);
     embedUrl.search = new URLSearchParams({ ...fields, hideTitle: "1", transparentBackground: "1", alignLeft: "1" });
     frame = document.createElement("iframe");
-    frame.title = "김치로 첫 구독 소식 사전신청";
+    frame.title = "김치로 첫 맛보기 팩 출시 알림 신청";
     frame.src = embedUrl.href;
     frame.height = "480";
     frame.referrerPolicy = "no-referrer";
@@ -58,7 +58,7 @@
     if (payload?.formId !== formId || typeof payload.id !== "string" || !payload.id || trackedSubmissions.has(payload.id)) return;
     trackedSubmissions.add(payload.id);
     track("waitlist_submitted");
-    status.textContent = "신청을 받았습니다. 첫 구독 소식이 준비되면 이메일로 알려드릴게요.";
+    status.textContent = "신청을 받았습니다. 첫 맛보기 팩이 출시되면 이메일로 알려드릴게요.";
   });
 
   for (const link of document.querySelectorAll("[data-waitlist-cta]")) {
@@ -84,7 +84,8 @@
   if (formId) {
     if (!whenVisible(mount.parentElement, openForm)) openForm();
   } else {
-    status.textContent = "사전신청은 곧 열립니다. 접수가 시작되면 이곳에서 이메일을 남길 수 있어요.";
+    document.querySelector("#intake-note").hidden = false;
+    status.textContent = "출시 알림 접수를 준비하고 있어요. 신청이 열리면 여기에서 이메일을 남길 수 있어요.";
   }
 
   async function startAnalytics() {
@@ -119,7 +120,7 @@
           const value = analytics.getFeatureFlag(key, { send_event: false });
           if (!["control", "test"].includes(value)) return;
           variant = value;
-          if (value === "test") title.textContent = "우리 집 김치, 매번 고르는 수고 없이.";
+          if (value === "test") title.textContent = "세 가지 김치 중 우리 집 입맛은 어느 쪽일까요?";
           analytics.getFeatureFlag(key);
         });
       }

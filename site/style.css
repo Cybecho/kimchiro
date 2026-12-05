@@ -35,10 +35,15 @@ nav a,footer>a { display: inline-flex; align-items: center; min-height: 44px }
 .eyebrow { display: flex; gap: .65rem; align-items: center; color: var(--red); font-size: .9rem; font-weight: 750; letter-spacing: -.035em; line-height: 1.5 }
 .rule { width: 1.9rem; height: 2px; background: currentColor }
 h1 { font-size: clamp(3.1rem,5.15vw,6.15rem); line-height: 1.22; margin: 1.55rem 0 }
+.opening-line { display: block; font-size: .64em; line-height: 1.4; margin-bottom: .2em }
 .hero-desc,.story-text>p:not(.eyebrow),.reserve-copy>p:last-child { max-width: 33em; color: #484d43; font-size: clamp(1rem,1.2vw,1.2rem); line-height: 1.85; letter-spacing: -.025em }
 .hero-desc { max-width: 23em }
+.pack-spec { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; margin-top: 1.1rem; font-size: .95rem }
+.pack-spec strong { color: var(--leaf) }
+.pack-spec span, .hero-action small { color: #515749; font-size: .875rem }
+.hero-action { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem; margin-top: 1.7rem }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .8rem 1.7rem; border-radius: .25rem; font: 750 1rem/1.5 var(--sans); cursor: pointer }
-.primary { margin-top: 2rem; background: var(--red); color: #fff }
+.primary { background: var(--red); color: #fff }
 .primary:hover { background: #872312 }
 .hero-photo { position: relative; overflow: hidden; background: #79452c }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
@@ -76,9 +81,8 @@ footer { gap: 1rem; flex-wrap: wrap }
   h1 { font-size: clamp(3rem,8.3vw,4.65rem); margin: 1.05rem 0 }
   .hero-photo { aspect-ratio: 1.65 }
   .hero-desc { max-width: 28em }
-  .primary { margin-top: 1.3rem }
+  .hero-action { margin-top: 1.3rem }
   .story-inner,.reserve { gap: 2rem }
-  .desktop-break { display: none }
   .tasting { justify-self: start; margin: 0 .2rem; width: min(calc(100% - .4rem),29rem) }
   .form-area { width: 100% }
 }
